@@ -36,8 +36,8 @@ function ProductsPage() {
           <div className="mb-10 flex flex-col gap-3 border-b border-deep/10 pb-6 sm:flex-row sm:items-end sm:justify-between">
             <p className="eyebrow text-forest">I nostri formati</p>
             <p className="max-w-[52ch] text-[13px] leading-relaxed text-muted-foreground">
-              I prodotti sono in preparazione. Per prezzi, disponibilità e informazioni puoi
-              inviarci una richiesta.
+              Le Smart Card sono pronte e disponibili su richiesta. Scegli un formato e aggiungilo alla selezione:
+              ti invieremo il preventivo via email.
             </p>
           </div>
 

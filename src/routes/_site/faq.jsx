@@ -36,9 +36,9 @@ const FAQ_ITEMS = [
     imageAlt: "Interno di un allevamento ornitologico con gabbie e diverse specie di uccelli",
   },
   {
-    title: "Quando sarà possibile ordinare?",
-    body: "I primi prototipi sono in preparazione. Inviando una richiesta entri nella lista: ti aggiorniamo su formati, prezzi e apertura degli ordini prima della pubblicazione del catalogo.",
-    caption: "Prototipi / ordini in apertura",
+    title: "Posso ordinare adesso?",
+    body: "Sì. Le Smart Card sono disponibili su richiesta: puoi aggiungere il formato alla selezione e inviare la richiesta d'ordine dal sito. Ti confermeremo via email disponibilità, prezzo e modalità di pagamento.",
+    caption: "Ordini disponibili su richiesta",
     image:
       "https://media.base44.com/images/public/6afbe902735418e3d0251319/a0a92aab2_generated_image.png",
     imageAlt: "Confezione con due schede di cova NFC su lino avorio accanto a una piuma verde",
@@ -52,7 +52,7 @@ export const Route = createFileRoute("/_site/faq")({
       {
         name: "description",
         content:
-          "Risposte alle domande più frequenti sulle schede di cova NFC ALLEVANDO Smart Breeding™: funzionamento, specie, riutilizzo e apertura degli ordini.",
+          "Risposte alle domande più frequenti sulle schede di cova NFC ALLEVANDO Smart Breeding™: funzionamento, specie, riutilizzo e ordini su richiesta.",
       },
     ],
   }),

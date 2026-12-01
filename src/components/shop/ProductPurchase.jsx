@@ -24,8 +24,7 @@ export default function ProductPurchase({ product }) {
         <p className="mt-1 text-xs text-muted-foreground">{product.price_note}</p>
       )}
       <p className="mt-4 text-[13px] leading-relaxed text-muted-foreground">
-        I prezzi non sono ancora pubblicati. Invia la tua richiesta: riceverai disponibilità,
-        formato e preventivo.
+        Scegli un formato e invia la richiesta d'ordine: ti confermeremo via email disponibilità, prezzo e modalità di pagamento.
       </p>
 
       <div className="mt-6 flex items-center gap-3">

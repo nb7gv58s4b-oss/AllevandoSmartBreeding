@@ -75,8 +75,7 @@ export default function CartDrawer({ open, onOpenChange }) {
 
         <div className="border-t border-deep/10 pt-5">
           <p className="text-xs leading-relaxed text-muted-foreground">
-            I prezzi non sono ancora pubblicati: invierai una richiesta e ti risponderemo con
-            disponibilità e preventivo.
+            Scegli i formati e invia la richiesta d'ordine: ti confermeremo via email disponibilità, prezzo e modalità di pagamento.
           </p>
           <Button asChild className="mt-4 w-full rounded-full bg-forest text-ivory hover:bg-deep">
             <Link to="/carrello" onClick={() => onOpenChange(false)}>

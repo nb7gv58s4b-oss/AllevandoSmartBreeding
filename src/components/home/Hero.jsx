@@ -19,7 +19,7 @@ export default function Hero() {
               <p className="eyebrow flex flex-wrap items-center gap-3 text-ivory/65">
                 <span className="inline-flex items-center gap-2 rounded-full border border-ivory/25 px-3 py-1 tracking-[0.16em]">
                   <span className="h-1.5 w-1.5 rounded-full bg-terracotta" />
-                  Prototipi in preparazione
+                  Smart Card disponibili
                 </span>
                 <span>Smart Breeding™ · Ornitologia</span>
               </p>

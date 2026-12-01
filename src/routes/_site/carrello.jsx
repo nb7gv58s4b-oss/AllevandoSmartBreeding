@@ -132,7 +132,7 @@ function CartPage() {
       <PageHeader
         eyebrow="Richiesta ordine"
         title="La tua selezione."
-        intro="Non è ancora possibile acquistare online: inviaci la tua richiesta e ti risponderemo con disponibilità e preventivo."
+        intro="Invia la richiesta d'ordine via email: ti confermeremo disponibilità, prezzo e modalità di pagamento. Il pagamento non avviene su questo sito."
       />
 
       <section className="bg-ivory">

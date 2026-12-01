@@ -6,13 +6,13 @@ export default function CtaSection() {
     <section className="bg-forest text-ivory">
       <div className="wrap grid items-center gap-10 py-16 lg:grid-cols-[1.2fr_0.8fr] lg:py-20">
         <div>
-          <p className="eyebrow text-ivory/55">Lista d'attesa</p>
+          <p className="eyebrow text-ivory/55">Ordini su richiesta</p>
           <h2 className="mt-4 max-w-[24ch] font-heading text-[clamp(1.9rem,4.2vw,3.1rem)] font-medium leading-[1.05]">
-            I primi prototipi sono in preparazione.
+            Le Smart Card sono pronte e disponibili.
           </h2>
           <p className="mt-4 max-w-[48ch] text-[15px] leading-relaxed text-ivory/75">
-            Stiamo mettendo a punto le prime schede Smart Breeding. Lasciaci i tuoi dati: ti
-            aggiorneremo su disponibilità, formati e apertura degli ordini.
+            Scegli un formato e invia la richiesta d'ordine: ti
+            confermeremo via email disponibilità, prezzo e modalità di pagamento.
           </p>
         </div>
         <div className="flex flex-col gap-3 sm:flex-row lg:justify-end">

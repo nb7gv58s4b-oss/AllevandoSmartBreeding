@@ -164,7 +164,7 @@ function ContactPage() {
             <div className="rounded-2xl border border-deep/10 bg-deep p-6 text-ivory">
               <p className="eyebrow text-ivory/55">Stato del progetto</p>
               <p className="mt-3 text-[14px] leading-relaxed text-ivory/80">
-                Le prime schede Smart Breeding sono in preparazione. Scrivici per ricevere aggiornamenti su disponibilità e formati.
+                Le Smart Card ALLEVANDO sono disponibili su richiesta. Scrivici per informazioni su formati, disponibilità e preventivi.
               </p>
             </div>
           </aside>

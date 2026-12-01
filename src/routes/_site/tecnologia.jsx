@@ -135,16 +135,14 @@ function TechnologyPage() {
             </Link>
           </div>
           <div className="rounded-2xl border border-ivory/15 bg-ivory/5 p-6">
-            <p className="eyebrow text-ivory/45">Sviluppo del progetto</p>
+            <p className="eyebrow text-ivory/45">Smart Card ALLEVANDO</p>
             <p className="mt-3 text-[14px] leading-relaxed text-ivory/75">
-              Stiamo lavorando ai primi prototipi delle schede e alla struttura del foglio
-              digitale. Non annunciamo funzioni che non esistono: quando qualcosa sarà pronto, lo
-              troverai qui.
+              Le Smart Card con tecnologia NFC sono pronte e disponibili su richiesta. Il Foglio Cova digitale è incluso con ogni scheda.
             </p>
             <div className="mt-6 space-y-4">
               {[
-              { label: "Scheda fisica con NFC", value: "Prototipo in preparazione" },
-              { label: "Modello foglio digitale", value: "In sviluppo" },
+              { label: "Scheda fisica con NFC", value: "Disponibile su richiesta" },
+              { label: "Modello foglio digitale", value: "Incluso" },
               { label: "Personalizzazione marchio allevatore", value: "Prevista" }].
               map((row) =>
               <div key={row.label} className="border-t border-ivory/10 pt-3">

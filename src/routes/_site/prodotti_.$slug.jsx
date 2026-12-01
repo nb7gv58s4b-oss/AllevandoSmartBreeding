@@ -37,7 +37,7 @@ const FAQ = [
   },
   {
     q: "Posso ordinare adesso?",
-    a: "Le prime schede sono in preparazione. Inviando una richiesta puoi ricevere aggiornamenti su disponibilità e formati.",
+    a: "Le Smart Card sono disponibili su richiesta. Puoi inviare la richiesta d'ordine dal sito: ti confermeremo via email disponibilità, prezzo e modalità di pagamento.",
   },
 ];
 
@@ -202,9 +202,9 @@ function ProductDetailPage() {
       <section className="bg-forest text-ivory">
         <div className="wrap flex flex-col items-start justify-between gap-6 py-14 sm:flex-row sm:items-center">
           <div>
-            <p className="eyebrow text-ivory/55">Prototipi in preparazione</p>
+            <p className="eyebrow text-ivory/55">Smart Card disponibili su richiesta</p>
             <h2 className="mt-3 font-heading text-[clamp(1.6rem,3.4vw,2.4rem)] font-medium leading-tight">
-              Resta aggiornato sull'apertura degli ordini.
+              Invia la tua richiesta d'ordine.
             </h2>
           </div>
           <div className="flex flex-wrap gap-3">

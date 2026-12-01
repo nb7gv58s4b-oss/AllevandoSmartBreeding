@@ -1,6 +1,6 @@
 export const AVAILABILITY = {
   in_preparazione: {
-    label: "In preparazione",
+    label: "Disponibile su richiesta",
     className: "border-deep/15 bg-deep/5 text-deep/70",
   },
   disponibile: {
