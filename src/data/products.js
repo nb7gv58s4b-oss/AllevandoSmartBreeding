@@ -1,3 +1,7 @@
+import starterKitImage from "@/assets/products/starter-kit-allevando.jpg";
+import breederKitImage from "@/assets/products/breeder-kit-allevando.jpg";
+import expertKitImage from "@/assets/products/expert-kit-allevando.jpg";
+import masterKitImage from "@/assets/products/master-kit-allevando.jpg";
 
 export const PRODUCTS = [
   {
@@ -13,14 +17,14 @@ export const PRODUCTS = [
     unit_detail: "1 scheda",
     price: null,
     price_note: "Prezzo su richiesta",
-    image_url:
-      "https://media.base44.com/images/public/6afbe902735418e3d0251319/17ad19f8d_generated_image.png",
+    image_url: "",
     features: [
       "Chip NFC integrato nella scheda",
       "Grafica predefinita ALLEVANDO",
       "Struttura plastificata e lavabile",
       "Riutilizzabile per più stagioni",
       "Foglio Covata integrato",
+      "Dimensioni della scheda: 12 × 9 cm",
     ],
     availability: "in_preparazione",
     active: true,
@@ -38,8 +42,7 @@ export const PRODUCTS = [
       "Lo Starter Kit comprende 4 schede di cova con la grafica originale ALLEVANDO, ciascuna dotata di chip NFC e associabile a una coppia di riproduttori. Il kit viene fornito già programmato e completo del Foglio Cova digitale. Avvicinando uno smartphone compatibile a una scheda puoi consultare e aggiornare i dati della coppia e della covata, come deposizioni, schiuse, date e note. Le schede sono plastificate, facili da pulire e riutilizzabili nelle stagioni successive o con nuove coppie.",
     price: null,
     price_note: "Prezzo su richiesta",
-    image_url:
-      "https://media.base44.com/images/public/6afbe902735418e3d0251319/b93fe12fb_generated_image.png",
+    image_url: starterKitImage,
     features: [
       "4 schede di cova con grafica originale ALLEVANDO",
       "Formato standard, compatibile con le comuni schede di cova in commercio",
@@ -48,6 +51,7 @@ export const PRODUCTS = [
       "Kit fornito già programmato",
       "Foglio Cova digitale incluso",
       "Schede plastificate, facili da pulire e riutilizzabili",
+      "Dimensioni di ogni scheda: 12 × 9 cm",
     ],
     availability: "in_preparazione",
     active: true,
@@ -65,8 +69,7 @@ export const PRODUCTS = [
       "Il Breeder Kit comprende 10 schede di cova con la grafica originale ALLEVANDO, ciascuna dotata di chip NFC e associabile a una coppia di riproduttori. Il kit viene fornito già programmato e completo del Foglio Cova digitale. Avvicinando uno smartphone compatibile a una scheda puoi consultare e aggiornare i dati della coppia e della covata, come deposizioni, schiuse, date e note. Le schede sono plastificate, facili da pulire e riutilizzabili nelle stagioni successive o con nuove coppie.",
     price: null,
     price_note: "Prezzo su richiesta",
-    image_url:
-      "https://media.base44.com/images/public/6afbe902735418e3d0251319/f689096c5_generated_image.png",
+    image_url: breederKitImage,
     features: [
       "10 schede di cova con grafica originale ALLEVANDO",
       "Formato standard, compatibile con le comuni schede di cova in commercio",
@@ -75,6 +78,7 @@ export const PRODUCTS = [
       "Kit fornito già programmato",
       "Foglio Cova digitale incluso",
       "Schede plastificate, facili da pulire e riutilizzabili",
+      "Dimensioni di ogni scheda: 12 × 9 cm",
     ],
     availability: "in_preparazione",
     active: true,
@@ -92,8 +96,7 @@ export const PRODUCTS = [
       "L'Expert Kit comprende 25 schede di cova con la grafica originale ALLEVANDO, ciascuna dotata di chip NFC e associabile a una coppia di riproduttori. Il kit viene fornito già programmato e completo del Foglio Cova digitale. Avvicinando uno smartphone compatibile a una scheda puoi consultare e aggiornare i dati della coppia e della covata, come deposizioni, schiuse, date e note. Le schede sono plastificate, facili da pulire e riutilizzabili nelle stagioni successive o con nuove coppie.",
     price: null,
     price_note: "Prezzo su richiesta",
-    image_url:
-      "https://media.base44.com/images/public/6afbe902735418e3d0251319/13f08a396_generated_image.png",
+    image_url: expertKitImage,
     features: [
       "25 schede di cova con grafica originale ALLEVANDO",
       "Formato standard, compatibile con le comuni schede di cova in commercio",
@@ -102,6 +105,7 @@ export const PRODUCTS = [
       "Kit fornito già programmato",
       "Foglio Cova digitale incluso",
       "Schede plastificate, facili da pulire e riutilizzabili",
+      "Dimensioni di ogni scheda: 12 × 9 cm",
     ],
     availability: "in_preparazione",
     active: true,
@@ -119,7 +123,7 @@ export const PRODUCTS = [
       "Il Master Kit comprende 50 schede di cova con la grafica originale ALLEVANDO, ciascuna dotata di chip NFC e associabile a una coppia di riproduttori. Il kit viene fornito già programmato e completo del Foglio Cova digitale. Avvicinando uno smartphone compatibile a una scheda puoi consultare e aggiornare i dati della coppia e della covata, come deposizioni, schiuse, date e note. Le schede sono plastificate, facili da pulire e riutilizzabili nelle stagioni successive o con nuove coppie.",
     price: null,
     price_note: "Prezzo su richiesta",
-    image_url: "",
+    image_url: masterKitImage,
     features: [
       "50 schede di cova con grafica originale ALLEVANDO",
       "Formato standard, compatibile con le comuni schede di cova in commercio",
@@ -128,6 +132,7 @@ export const PRODUCTS = [
       "Kit fornito già programmato",
       "Foglio Cova digitale incluso",
       "Schede plastificate, facili da pulire e riutilizzabili",
+      "Dimensioni di ogni scheda: 12 × 9 cm",
     ],
     availability: "in_preparazione",
     active: true,
