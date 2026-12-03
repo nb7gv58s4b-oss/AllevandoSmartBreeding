@@ -17,7 +17,8 @@ export const PRODUCTS = [
     unit_detail: "1 scheda",
     price: null,
     price_note: "Prezzo su richiesta",
-    image_url: "",
+    image_url:
+  "https://media.base44.com/images/public/6afbe902735418e3d0251319/17ad19f8d_generated_image.png",
     features: [
       "Chip NFC integrato nella scheda",
       "Grafica predefinita ALLEVANDO",
