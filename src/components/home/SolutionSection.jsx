@@ -4,7 +4,7 @@ import { Check } from "lucide-react";
 const POINTS = [
   "Una scheda fisica resistente, associata a una coppia di riproduttori.",
   "Un chip NFC: basta avvicinare lo smartphone per aprire i dati.",
-  "Un foglio digitale evoluto, personalizzato con il marchio ALLEVANDO e con il tuo.",
+  "Un gestionale web dedicato, dove registrare e consultare tutti i dati del tuo allevamento.",
 ];
 
 export default function SolutionSection() {
