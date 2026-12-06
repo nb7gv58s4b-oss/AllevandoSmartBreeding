@@ -24,8 +24,7 @@ const STEPS = [
   n: "03",
   title: "Accedi al gestionale web",
   text: "Con una semplice scansione della Smart Card NFC accedi direttamente alla pagina riservata della tua coppia all'interno di ALLEVANDO Smart Breeding.
-
-Tutti i dati riproduttivi vengono registrati, organizzati e conservati nel gestionale web, dove puoi consultare e aggiornare le informazioni relative alla coppia, alle covate e ai pulli. Un sistema digitale intuitivo, personalizzato con il marchio ALLEVANDO e progettato specificamente per l'allevamento ornitologico.",
+         "Tutti i dati riproduttivi vengono registrati, organizzati e conservati nel gestionale web, dove puoi consultare e aggiornare le informazioni relative alla coppia, alle covate e ai pulli. Un sistema digitale intuitivo, personalizzato con il marchio ALLEVANDO e progettato specificamente per l'allevamento ornitologico.",
   image:
   "https://media.base44.com/images/public/6afbe902735418e3d0251319/470fdeca4_generated_image.png",
   alt: "Smartphone con il foglio digitale della covata accanto a una scheda Smart Breeding"
