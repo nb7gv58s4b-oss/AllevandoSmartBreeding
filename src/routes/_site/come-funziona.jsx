@@ -126,8 +126,7 @@ function HowItWorksPage() {
             <Info className="h-5 w-5 text-terracotta" strokeWidth={1.6} />
             <p className="mt-4 text-[13px] leading-relaxed text-muted-foreground">
               Le tue Smart Card NFC arrivano già pronte all'utilizzo! Ogni scheda è preparata per essere associata alla tua coppia e collegata al gestionale web ALLEVANDO Smart Breeding. Ti basterà avvicinare lo smartphone alla scheda per accedere al sistema e iniziare a registrare i dati del tuo allevamento.
-
-Per qualsiasi dubbio, siamo a tua disposizione prima e dopo l'acquisto. Vogliamo offrirti un'esperienza semplice, immediata e senza complicazioni.
+              Per qualsiasi dubbio, siamo a tua disposizione prima e dopo l'acquisto. Vogliamo offrirti un'esperienza semplice, immediata e senza complicazioni.
             </p>
           </div>
         </div>
