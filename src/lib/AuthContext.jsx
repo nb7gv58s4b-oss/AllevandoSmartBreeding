@@ -47,9 +47,9 @@ export const authQuery = queryOptions({
   retry: false,
 });
 
-const AuthContext = createContext<any>(null);
+const AuthContext = createContext(null);
 
-export function AuthProvider({ children }: { children: React.ReactNode }) {
+export function AuthProvider({ children }) {
   const queryClient = useQueryClient();
 
   const { data, error, isPending } = useQuery(authQuery);
