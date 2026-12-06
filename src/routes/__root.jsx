@@ -1,8 +1,15 @@
-import { Outlet, createRootRoute } from "@tanstack/react-router";
+
+import {
+  HeadContent,
+  Outlet,
+  Scripts,
+  createRootRoute,
+} from "@tanstack/react-router";
+
 import { DefaultCatchBoundary } from "@/components/DefaultCatchBoundary";
 import { NotFound } from "@/components/NotFound";
 import { Toaster } from "@/components/ui/sonner";
-import { GoogleAnalytics } from "@/components/GoogleAnalytics";
+import appCss from "@/index.css?url";
 
 export const Route = createRootRoute({
   head: () => ({
@@ -34,19 +41,34 @@ export const Route = createRootRoute({
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap",
       },
+      { rel: "stylesheet", href: appCss },
     ],
   }),
   errorComponent: DefaultCatchBoundary,
   notFoundComponent: () => <NotFound />,
+  shellComponent: RootDocument,
   component: RootComponent,
 });
 
 function RootComponent() {
   return (
     <>
-      <GoogleAnalytics />
       <Outlet />
       <Toaster />
     </>
+  );
+}
+
+function RootDocument({ children }) {
+  return (
+    <html lang="it" translate="no" className="notranslate">
+      <head>
+        <HeadContent />
+      </head>
+      <body data-react-root="true">
+        {children}
+        <Scripts />
+      </body>
+    </html>
   );
 }
