@@ -170,9 +170,10 @@ function AboutPage() {
             </p>
 
             <p className="pt-2 font-heading text-lg font-medium leading-relaxed text-forest">
-              ALLEVANDO Smart Breeding™ nasce così: da un problema
-              vissuto in prima persona, da un'idea semplice e dalla
-              volontà di innovare il mondo dell'ornitologia.
+             ALLEVANDO Smart Breeding™ nasce così: da un'esigenza vissuta in prima persona, dall'esperienza diretta nell'allevamento ornitologico e dalla volontà di trasformare un metodo tradizionale in un sistema più semplice, organizzato e innovativo.
+             Un progetto nato dalla passione per l'ornitologia e sviluppato per aiutare gli allevatori a gestire e conservare digitalmente i dati del proprio allevamento.
+             **Alessandro Dugo**
+             Ideatore e fondatore di ALLEVANDO Smart Breeding™
             </p>
           </div>
         </div>
