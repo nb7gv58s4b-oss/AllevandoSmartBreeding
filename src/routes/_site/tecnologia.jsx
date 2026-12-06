@@ -142,7 +142,7 @@ function TechnologyPage() {
             <div className="mt-6 space-y-4">
               {[
               { label: "Scheda fisica con NFC", value: "Disponibile su richiesta" },
-              { label: "Modello foglio digitale", value: "Incluso" },
+              { label: "Accesso Gestionale Web", value: "Incluso" },
               { label: "Personalizzazione marchio allevatore", value: "Prevista" }].
               map((row) =>
               <div key={row.label} className="border-t border-ivory/10 pt-3">
