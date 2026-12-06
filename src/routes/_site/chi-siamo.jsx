@@ -11,11 +11,11 @@ const VALUES = [
   },
   {
     title: "Semplice e immediato",
-    text: "Niente doppi passaggi, niente informazioni da ricopiare. La scheda digitale si utilizza direttamente con lo smartphone, davanti alla gabbia."
+    text: "Niente doppi passaggi, niente informazioni da ricopiare. Con una semplice scansione della Smart Card NFC accedi al gestionale web direttamente davanti alla gabbia."
   },
   {
     title: "La tradizione incontra l'innovazione",
-    text: "La praticità della scheda cartacea incontra le possibilità del digitale. Non cambiamo il gesto dell'allevatore: lo rendiamo più completo."
+    text: "La praticità della scheda fisica da gabbia incontra le possibilità del digitale. Non cambiamo il gesto dell'allevatore: lo rendiamo più completo."
   }
 ];
 
@@ -26,7 +26,7 @@ export const Route = createFileRoute("/_site/chi-siamo")({
       {
         name: "description",
         content:
-          "ALLEVANDO Smart Breeding nasce da un'esigenza reale di allevamento: trasformare la tradizionale scheda di cova in uno strumento digitale semplice e interattivo."
+          "ALLEVANDO Smart Breeding nasce dall'esperienza diretta nell'allevamento ornitologico: Smart Card NFC e gestionale web per organizzare e conservare i dati dell'allevamento."
       },
       {
         property: "og:title",
@@ -120,20 +120,21 @@ function AboutPage() {
             </h2>
 
             <p className="text-[15px] leading-relaxed text-muted-foreground">
-              Ho immaginato una scheda di allevamento interattiva,
-              capace di mantenere la semplicità di quella tradizionale
-              ma di offrire tutte le possibilità del digitale.
-              Uno strumento da utilizzare direttamente con lo smartphone,
-              davanti alla gabbia, senza dover passare da un dispositivo
-              all'altro e senza ricopiare successivamente le annotazioni.
+              Ho immaginato un sistema capace di mantenere la semplicità
+              della scheda tradizionale, ma di offrire tutte le possibilità
+              di un gestionale digitale. Uno strumento da utilizzare
+              direttamente con lo smartphone, davanti alla gabbia,
+              senza dover passare da un dispositivo all'altro e senza
+              ricopiare successivamente le annotazioni.
             </p>
 
             <p className="text-[15px] leading-relaxed text-muted-foreground">
-              È così che sono nate le Smart Card di ALLEVANDO:
-              una scheda fisica associata alla propria coppia che,
-              attraverso una semplice scansione, permette di accedere
-              alla relativa scheda digitale, registrare le informazioni
-              e ritrovarle nel tempo.
+              È così che sono nate le Smart Card NFC di ALLEVANDO:
+              schede fisiche pronte all'utilizzo, da associare alle
+              proprie coppie di riproduttori. Con una semplice scansione
+              dello smartphone si accede alla pagina riservata della
+              coppia all'interno del gestionale web, dove registrare,
+              organizzare e ritrovare nel tempo tutte le informazioni.
             </p>
 
             <p className="text-[15px] leading-relaxed text-muted-foreground">
@@ -170,10 +171,24 @@ function AboutPage() {
             </p>
 
             <p className="pt-2 font-heading text-lg font-medium leading-relaxed text-forest">
-             ALLEVANDO Smart Breeding™ nasce così: da un'esigenza vissuta in prima persona, dall'esperienza diretta nell'allevamento ornitologico e dalla volontà di trasformare un metodo tradizionale in un sistema più semplice, organizzato e innovativo.
-             Un progetto nato dalla passione per l'ornitologia e sviluppato per aiutare gli allevatori a gestire e conservare digitalmente i dati del proprio allevamento.
-             Alessandro Dugo
-             Ideatore e fondatore di ALLEVANDO Smart Breeding™
+              ALLEVANDO Smart Breeding™ nasce così: da un'esigenza
+              vissuta in prima persona, dall'esperienza diretta
+              nell'allevamento ornitologico e dalla volontà di
+              trasformare un metodo tradizionale in un sistema
+              più semplice, organizzato e innovativo.
+            </p>
+
+            <p className="text-[15px] leading-relaxed text-muted-foreground">
+              Un progetto nato dalla passione per l'ornitologia e
+              sviluppato per aiutare gli allevatori a gestire e
+              conservare digitalmente i dati del proprio allevamento.
+            </p>
+
+            <p className="pt-3 font-heading text-lg font-medium text-deep">
+              Alessandro Dugo
+              <span className="block font-sans text-sm font-normal text-muted-foreground">
+                Ideatore e fondatore di ALLEVANDO Smart Breeding™
+              </span>
             </p>
           </div>
         </div>
