@@ -9,7 +9,13 @@ import "./index.css";
 
 const router = getRouter();
 
-createRoot(document.getElementById("root")!).render(
+const rootElement = document.getElementById("root");
+
+if (!rootElement) {
+  throw new Error("Elemento root non trovato");
+}
+
+createRoot(rootElement).render(
   <React.StrictMode>
     <QueryClientProvider client={router.options.context.queryClient}>
       <AuthProvider>
