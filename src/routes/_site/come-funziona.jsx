@@ -22,8 +22,10 @@ const STEPS = [
 },
 {
   n: "03",
-  title: "Accedi al sistema digitale",
-  text: "Si apre il foglio della coppia: un modello avanzato basato su Google Sheets, personalizzato con il marchio ALLEVANDO e con lo spazio per il marchio del tuo allevamento. Le colonne sono già pronte.",
+  title: "Accedi al gestionale web",
+  text: "Con una semplice scansione della Smart Card NFC accedi direttamente alla pagina riservata della tua coppia all'interno di ALLEVANDO Smart Breeding.
+
+Tutti i dati riproduttivi vengono registrati, organizzati e conservati nel gestionale web, dove puoi consultare e aggiornare le informazioni relative alla coppia, alle covate e ai pulli. Un sistema digitale intuitivo, personalizzato con il marchio ALLEVANDO e progettato specificamente per l'allevamento ornitologico.",
   image:
   "https://media.base44.com/images/public/6afbe902735418e3d0251319/470fdeca4_generated_image.png",
   alt: "Smartphone con il foglio digitale della covata accanto a una scheda Smart Breeding"
@@ -123,8 +125,9 @@ function HowItWorksPage() {
           <div className="rounded-2xl border border-deep/10 bg-ivory p-6">
             <Info className="h-5 w-5 text-terracotta" strokeWidth={1.6} />
             <p className="mt-4 text-[13px] leading-relaxed text-muted-foreground">
-              Ti guidiamo noi nella prima associazione: se hai dubbi, scrivici prima di ordinare.
-              Preferiamo un allevatore sicuro a uno veloce.
+              Le tue Smart Card NFC arrivano già pronte all'utilizzo! Ogni scheda è preparata per essere associata alla tua coppia e collegata al gestionale web ALLEVANDO Smart Breeding. Ti basterà avvicinare lo smartphone alla scheda per accedere al sistema e iniziare a registrare i dati del tuo allevamento.
+
+Per qualsiasi dubbio, siamo a tua disposizione prima e dopo l'acquisto. Vogliamo offrirti un'esperienza semplice, immediata e senza complicazioni.
             </p>
           </div>
         </div>
