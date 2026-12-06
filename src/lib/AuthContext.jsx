@@ -1,13 +1,8 @@
-
 import { queryOptions, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createContext, useContext, useMemo } from "react";
 import { supabase } from "@/lib/supabase";
 import { currentUrl } from "@/lib/authReturnTo";
 
-/**
- * Recupera la sessione dell'utente da Supabase.
- * Gli utenti non autenticati vengono restituiti con user: null.
- */
 export const authQuery = queryOptions({
   queryKey: ["auth", "me"],
   queryFn: async () => {
@@ -16,9 +11,7 @@ export const authQuery = queryOptions({
       error: sessionError,
     } = await supabase.auth.getSession();
 
-    if (sessionError) {
-      throw sessionError;
-    }
+    if (sessionError) throw sessionError;
 
     if (!session) {
       return { user: null, error: null };
@@ -53,13 +46,11 @@ export const authQuery = queryOptions({
   retry: false,
 });
 
-const AuthContext = createContext(null);
+const AuthContext = createContext<any>(null);
 
-/**
- * Gestione della sessione Supabase lato client.
- */
-export function AuthProvider({ children }) {
+export function AuthProvider({ children }: { children: React.ReactNode }) {
   const queryClient = useQueryClient();
+
   const { data, error, isPending } = useQuery(authQuery);
 
   const value = useMemo(
