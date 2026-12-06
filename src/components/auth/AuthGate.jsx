@@ -7,25 +7,49 @@ import { authQuery } from "@/lib/AuthContext";
 class NotRegisteredError extends Error {}
 
 export async function requireSignedIn({ context, location }) {
-  const { user, error } = await context.queryClient.fetchQuery({
-    ...authQuery,
-    staleTime: 0,
-  });
+  console.log("[AUTH GATE] Controllo accesso:", location.href);
 
-  if (user) return { user };
+  try {
+    console.log("[AUTH GATE] QueryClient:", !!context.queryClient);
 
-  if (error?.type === "user_not_registered") {
-    throw new NotRegisteredError(error.message);
+    const result = await context.queryClient.fetchQuery({
+      ...authQuery,
+      staleTime: 0,
+    });
+
+    console.log("[AUTH GATE] Risultato autenticazione:", {
+      userPresent: !!result.user,
+      email: result.user?.email ?? null,
+      role: result.user?.role ?? null,
+      error: result.error ?? null,
+    });
+
+    if (result.user) {
+      console.log("[AUTH GATE] Accesso autorizzato");
+      return { user: result.user };
+    }
+
+    if (result.error?.type === "user_not_registered") {
+      throw new NotRegisteredError(result.error.message);
+    }
+
+    console.error("[AUTH GATE] Utente non riconosciuto. Ritorno al login.");
+
+    throw redirect({
+      to: "/login",
+      search: {
+        returnTo: location.href,
+        from_url: location.href,
+      },
+      reloadDocument: true,
+    });
+  } catch (error) {
+    if (error instanceof NotRegisteredError) throw error;
+    if (error?.isRedirect) throw error;
+
+    console.error("[AUTH GATE] Errore durante il controllo:", error);
+    throw error;
   }
-
-  throw redirect({
-    to: "/login",
-    search: {
-      returnTo: location.href,
-      from_url: location.href,
-    },
-    reloadDocument: true,
-  });
 }
 
 export function AuthGateError({ error }) {
