@@ -23,6 +23,7 @@ export function LoginPage() {
   const [code, setCode] = useState("");
   const [factorId, setFactorId] = useState(null);
   const [challengeId, setChallengeId] = useState(null);
+  const [destination, setDestination] = useState(returnTo);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -40,14 +41,21 @@ export function LoginPage() {
 
       if (loginError) throw loginError;
 
+      const isAdmin = data.user?.app_metadata?.role === "admin";
+      const nextDestination =
+        isAdmin && returnTo === "/" ? "/admin" : returnTo;
+
+      setDestination(nextDestination);
+
       const { data: factorsData, error: factorsError } =
         await supabase.auth.mfa.listFactors();
 
       if (factorsError) throw factorsError;
 
-      const verifiedFactors = factorsData?.totp?.filter(
-        (factor) => factor.status === "verified",
-      ) ?? [];
+      const verifiedFactors =
+        factorsData?.totp?.filter(
+          (factor) => factor.status === "verified",
+        ) ?? [];
 
       if (verifiedFactors.length > 0) {
         const factor = verifiedFactors[0];
@@ -65,14 +73,14 @@ export function LoginPage() {
         return;
       }
 
-      if (data.user?.app_metadata?.role === "admin") {
+      if (isAdmin) {
         window.location.assign(
-          `/mfa?setup=1&returnTo=${encodeURIComponent(returnTo)}`,
+          `/mfa?setup=1&returnTo=${encodeURIComponent(nextDestination)}`,
         );
         return;
       }
 
-      window.location.assign(returnTo);
+      window.location.assign(nextDestination);
     } catch (err) {
       setError(err.message || "Email o password non corrette");
       setBusy(false);
@@ -106,7 +114,7 @@ export function LoginPage() {
         throw new Error("Verifica a due fattori non completata.");
       }
 
-      window.location.assign(returnTo);
+      window.location.assign(destination);
     } catch (err) {
       setError(err.message || "Codice non valido. Riprova.");
       setCode("");
