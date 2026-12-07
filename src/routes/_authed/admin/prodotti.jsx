@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Pencil, Plus, Trash2 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
@@ -47,6 +47,8 @@ function AdminProducts() {
   const [editingId, setEditingId] = useState(null);
   const [saving, setSaving] = useState(false);
 
+  const newProductButtonRef = useRef(null);
+
   const load = async () => {
     const { data, error } = await supabase
       .from("products")
@@ -68,10 +70,22 @@ function AdminProducts() {
   }, []);
 
   const openNew = () => {
-    setForm(EMPTY);
+    setForm({ ...EMPTY });
     setEditingId(null);
     setOpen(true);
   };
+
+  useEffect(() => {
+    const button = newProductButtonRef.current;
+
+    if (!button) return;
+
+    button.addEventListener("click", openNew);
+
+    return () => {
+      button.removeEventListener("click", openNew);
+    };
+  }, []);
 
   const openEdit = (product) => {
     setForm({
@@ -163,9 +177,10 @@ function AdminProducts() {
             Gestisci formati, prezzi, disponibilità e immagini del catalogo.
           </p>
         </div>
+
         <button
+          ref={newProductButtonRef}
           type="button"
-          onClick={openNew}
           className="inline-flex items-center gap-2 rounded-full bg-forest px-5 py-2.5 text-[12px] font-medium uppercase tracking-[0.14em] text-ivory"
         >
           <Plus className="h-4 w-4" />
@@ -185,6 +200,7 @@ function AdminProducts() {
               <th className="px-4 py-3" />
             </tr>
           </thead>
+
           <tbody className="divide-y divide-deep/10">
             {products.length === 0 && (
               <tr>
@@ -193,6 +209,7 @@ function AdminProducts() {
                 </td>
               </tr>
             )}
+
             {products.map((product) => (
               <tr key={product.id}>
                 <td className="px-4 py-3">
@@ -202,11 +219,15 @@ function AdminProducts() {
                 <td className="px-4 py-3 text-deep/70">
                   {CATEGORY_LABELS[product.category] || product.category}
                 </td>
-                <td className="px-4 py-3 text-deep/70">{formatPrice(product.price)}</td>
+                <td className="px-4 py-3 text-deep/70">
+                  {formatPrice(product.price)}
+                </td>
                 <td className="px-4 py-3 text-deep/70">
                   {(AVAILABILITY[product.availability] || AVAILABILITY.in_preparazione).label}
                 </td>
-                <td className="px-4 py-3 text-deep/70">{product.active ? "Sì" : "No"}</td>
+                <td className="px-4 py-3 text-deep/70">
+                  {product.active ? "Sì" : "No"}
+                </td>
                 <td className="px-4 py-3">
                   <div className="flex items-center justify-end gap-2">
                     <button
@@ -217,6 +238,7 @@ function AdminProducts() {
                     >
                       <Pencil className="h-3.5 w-3.5" />
                     </button>
+
                     <button
                       type="button"
                       onClick={() => remove(product)}
@@ -240,25 +262,30 @@ function AdminProducts() {
               {editingId ? "Modifica prodotto" : "Nuovo prodotto"}
             </DialogTitle>
           </DialogHeader>
+
           <form onSubmit={save} className="mt-2 space-y-4">
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Nome" value={form.name} onChange={set("name")} required />
               <Field label="Slug (URL)" value={form.slug} onChange={set("slug")} placeholder="auto" />
+
               <SelectField
                 label="Categoria"
                 value={form.category}
                 onChange={set("category")}
                 options={Object.entries(CATEGORY_LABELS)}
               />
+
               <Field label="Unità / formato" value={form.unit} onChange={set("unit")} />
               <Field label="Prezzo (€)" type="number" value={form.price} onChange={set("price")} />
               <Field label="Nota prezzo" value={form.price_note} onChange={set("price_note")} />
+
               <SelectField
                 label="Disponibilità"
                 value={form.availability}
                 onChange={set("availability")}
                 options={Object.entries(AVAILABILITY).map(([key, value]) => [key, value.label])}
               />
+
               <Field
                 label="Ordine di visualizzazione"
                 type="number"
@@ -266,25 +293,30 @@ function AdminProducts() {
                 onChange={set("sort_order")}
               />
             </div>
+
             <Field label="Immagine (URL)" value={form.image_url} onChange={set("image_url")} />
+
             <AreaField
               label="Descrizione breve"
               rows={2}
               value={form.short_description}
               onChange={set("short_description")}
             />
+
             <AreaField
               label="Descrizione estesa"
               rows={4}
               value={form.description}
               onChange={set("description")}
             />
+
             <AreaField
               label="Caratteristiche (una per riga)"
               rows={4}
               value={form.features}
               onChange={set("features")}
             />
+
             <label className="flex items-center gap-2 text-[13px] text-deep">
               <input
                 type="checkbox"
@@ -294,6 +326,7 @@ function AdminProducts() {
               />
               Visibile nel catalogo pubblico
             </label>
+
             <div className="flex justify-end gap-2 pt-2">
               <button
                 type="button"
@@ -302,6 +335,7 @@ function AdminProducts() {
               >
                 Annulla
               </button>
+
               <button
                 type="submit"
                 disabled={saving}
@@ -320,7 +354,9 @@ function AdminProducts() {
 function Field({ label, value, onChange, type = "text", required = false, placeholder }) {
   return (
     <div>
-      <label className="text-[11px] uppercase tracking-[0.12em] text-muted-foreground">{label}</label>
+      <label className="text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
+        {label}
+      </label>
       <input
         type={type}
         value={value ?? ""}
@@ -336,7 +372,9 @@ function Field({ label, value, onChange, type = "text", required = false, placeh
 function SelectField({ label, value, onChange, options }) {
   return (
     <div>
-      <label className="text-[11px] uppercase tracking-[0.12em] text-muted-foreground">{label}</label>
+      <label className="text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
+        {label}
+      </label>
       <select
         value={value}
         onChange={onChange}
@@ -355,7 +393,9 @@ function SelectField({ label, value, onChange, options }) {
 function AreaField({ label, value, onChange, rows = 3 }) {
   return (
     <div>
-      <label className="text-[11px] uppercase tracking-[0.12em] text-muted-foreground">{label}</label>
+      <label className="text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
+        {label}
+      </label>
       <textarea
         rows={rows}
         value={value ?? ""}
