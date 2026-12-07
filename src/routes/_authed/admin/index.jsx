@@ -1,40 +1,110 @@
+
 import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { base44 } from "@/api/base44Client";
+import { supabase } from "@/lib/supabase";
 
 export const Route = createFileRoute("/_authed/admin/")({
   component: AdminOverview,
 });
 
 function AdminOverview() {
-  const [stats, setStats] = useState({ products: 0, requests: 0, newRequests: 0, messages: 0 });
+  const [stats, setStats] = useState({
+    products: 0,
+    requests: 0,
+    newRequests: 0,
+    messages: 0,
+  });
   const [recent, setRecent] = useState([]);
 
   useEffect(() => {
     const load = async () => {
-      const [products, requests, newRequests, messages, latest] = await Promise.all([
-        base44.entities.Product.count({}),
-        base44.entities.OrderRequest.count({}),
-        base44.entities.OrderRequest.count({ status: "nuova" }),
-        base44.entities.ContactMessage.count({}),
-        base44.entities.OrderRequest.list({ sort: "-created_date", limit: 5 }),
+      const [
+        productsResult,
+        requestsResult,
+        newRequestsResult,
+        messagesResult,
+        latestResult,
+      ] = await Promise.all([
+        supabase
+          .from("products")
+          .select("*", { count: "exact", head: true })
+          .eq("active", true),
+
+        supabase
+          .from("order_requests")
+          .select("*", { count: "exact", head: true }),
+
+        supabase
+          .from("order_requests")
+          .select("*", { count: "exact", head: true })
+          .eq("status", "nuova"),
+
+        supabase
+          .from("contact_messages")
+          .select("*", { count: "exact", head: true }),
+
+        supabase
+          .from("order_requests")
+          .select("*")
+          .order("created_at", { ascending: false })
+          .limit(5),
       ]);
-      setStats({ products, requests, newRequests, messages });
-      setRecent(latest.items ?? []);
+
+      const errors = [
+        productsResult.error,
+        requestsResult.error,
+        newRequestsResult.error,
+        messagesResult.error,
+        latestResult.error,
+      ].filter(Boolean);
+
+      if (errors.length > 0) {
+        console.error("Errore caricamento panoramica:", errors);
+        window.alert("Impossibile caricare tutti i dati della panoramica.");
+        return;
+      }
+
+      setStats({
+        products: productsResult.count ?? 0,
+        requests: requestsResult.count ?? 0,
+        newRequests: newRequestsResult.count ?? 0,
+        messages: messagesResult.count ?? 0,
+      });
+
+      setRecent(latestResult.data ?? []);
     };
+
     load();
   }, []);
 
   const cards = [
-    { label: "Prodotti a catalogo", value: stats.products, to: "/admin/prodotti" },
-    { label: "Richieste ricevute", value: stats.requests, to: "/admin/richieste" },
-    { label: "Richieste da gestire", value: stats.newRequests, to: "/admin/richieste" },
-    { label: "Messaggi di contatto", value: stats.messages, to: "/admin/contatti" },
+    {
+      label: "Prodotti a catalogo",
+      value: stats.products,
+      to: "/admin/prodotti",
+    },
+    {
+      label: "Richieste ricevute",
+      value: stats.requests,
+      to: "/admin/richieste",
+    },
+    {
+      label: "Richieste da gestire",
+      value: stats.newRequests,
+      to: "/admin/richieste",
+    },
+    {
+      label: "Messaggi di contatto",
+      value: stats.messages,
+      to: "/admin/contatti",
+    },
   ];
 
   return (
     <div>
-      <h1 className="font-heading text-3xl font-medium text-deep">Panoramica</h1>
+      <h1 className="font-heading text-3xl font-medium text-deep">
+        Panoramica
+      </h1>
       <p className="mt-1.5 text-[13px] text-muted-foreground">
         Stato del sito e attività recenti.
       </p>
@@ -49,7 +119,9 @@ function AdminOverview() {
             <p className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
               {card.label}
             </p>
-            <p className="mt-3 font-heading text-4xl font-medium text-deep">{card.value}</p>
+            <p className="mt-3 font-heading text-4xl font-medium text-deep">
+              {card.value}
+            </p>
           </Link>
         ))}
       </div>
@@ -66,6 +138,7 @@ function AdminOverview() {
             Vedi tutte
           </Link>
         </div>
+
         {recent.length === 0 ? (
           <p className="px-5 py-8 text-center text-[13px] text-muted-foreground">
             Nessuna richiesta ricevuta finora.
@@ -73,7 +146,10 @@ function AdminOverview() {
         ) : (
           <ul className="divide-y divide-deep/10">
             {recent.map((request) => (
-              <li key={request.id} className="flex items-center justify-between gap-4 px-5 py-3.5">
+              <li
+                key={request.id}
+                className="flex items-center justify-between gap-4 px-5 py-3.5"
+              >
                 <div className="min-w-0">
                   <p className="truncate text-[13px] font-medium text-deep">
                     {request.customer_name}
@@ -82,6 +158,7 @@ function AdminOverview() {
                     {request.reference} · {(request.items || []).length} formati
                   </p>
                 </div>
+
                 <span className="shrink-0 rounded-full border border-deep/15 px-2.5 py-1 text-[10px] uppercase tracking-[0.12em] text-deep/70">
                   {request.status?.replace("_", " ")}
                 </span>
