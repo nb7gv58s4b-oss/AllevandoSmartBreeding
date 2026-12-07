@@ -42,6 +42,7 @@ export function LoginPage() {
       if (loginError) throw loginError;
 
       const isAdmin = data.user?.app_metadata?.role === "admin";
+
       const nextDestination =
         isAdmin && returnTo === "/" ? "/admin" : returnTo;
 
