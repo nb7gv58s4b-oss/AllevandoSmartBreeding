@@ -1,32 +1,81 @@
+
 import { createServerFn } from "@tanstack/react-start";
+import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
 
-export const listProducts = createServerFn({ method: "GET" }).handler(async ({ context }) => {
-  const base44 = context.getBase44();
-  const page = await base44.entities.Product.filter(
-    { active: true },
-    { sort: "sort_order", limit: 50 },
-  );
-  return page.items ?? [];
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+
+if (!supabaseUrl || !supabaseAnonKey) {
+  throw new Error("Configurazione Supabase mancante");
+}
+
+const supabase = createClient(supabaseUrl, supabaseAnonKey, {
+  auth: {
+    persistSession: false,
+    autoRefreshToken: false,
+    detectSessionInUrl: false,
+  },
 });
+
+export const listProducts = createServerFn({ method: "GET" }).handler(
+  async () => {
+    const { data, error } = await supabase
+      .from("products")
+      .select("*")
+      .eq("active", true)
+      .order("sort_order", { ascending: true })
+      .limit(50);
+
+    if (error) {
+      throw new Error(`Errore caricamento prodotti: ${error.message}`);
+    }
+
+    return data ?? [];
+  },
+);
 
 export const getProductBySlug = createServerFn({ method: "GET" })
-  .validator((input) => z.object({ slug: z.string().min(1).max(140) }).parse(input))
-  .handler(async ({ data, context }) => {
-    const base44 = context.getBase44();
-    const page = await base44.entities.Product.filter({ slug: data.slug, active: true }, { limit: 1 });
-    return page.items?.[0] ?? null;
+  .validator((input) =>
+    z.object({ slug: z.string().min(1).max(140) }).parse(input),
+  )
+  .handler(async ({ data }) => {
+    const { data: product, error } = await supabase
+      .from("products")
+      .select("*")
+      .eq("slug", data.slug)
+      .eq("active", true)
+      .maybeSingle();
+
+    if (error) {
+      throw new Error(`Errore caricamento prodotto: ${error.message}`);
+    }
+
+    return product ?? null;
   });
 
-export const getSiteContent = createServerFn({ method: "GET" }).handler(async ({ context }) => {
-  const base44 = context.getBase44();
-  const page = await base44.entities.SiteContent.list({ limit: 100 });
-  const map = {};
-  for (const record of page.items ?? []) {
-    if (record.key) map[record.key] = record.value ?? "";
-  }
-  return map;
-});
+export const getSiteContent = createServerFn({ method: "GET" }).handler(
+  async () => {
+    const { data, error } = await supabase
+      .from("site_content")
+      .select("key, value")
+      .limit(100);
+
+    if (error) {
+      throw new Error(`Errore caricamento contenuti: ${error.message}`);
+    }
+
+    const map = {};
+
+    for (const record of data ?? []) {
+      if (record.key) {
+        map[record.key] = record.value ?? "";
+      }
+    }
+
+    return map;
+  },
+);
 
 const contactSchema = z.object({
   name: z.string().min(2).max(120),
@@ -40,9 +89,8 @@ const contactSchema = z.object({
 
 export const submitContact = createServerFn({ method: "POST" })
   .validator((input) => contactSchema.parse(input))
-  .handler(async ({ data, context }) => {
-    const base44 = context.getBase44();
-    await base44.entities.ContactMessage.create({
+  .handler(async ({ data }) => {
+    const { error } = await supabase.from("contact_messages").insert({
       name: data.name,
       email: data.email,
       subject: data.subject || "Richiesta dal sito",
@@ -50,6 +98,11 @@ export const submitContact = createServerFn({ method: "POST" })
       privacy_consent: true,
       status: "nuovo",
     });
+
+    if (error) {
+      throw new Error(`Errore invio messaggio: ${error.message}`);
+    }
+
     return { ok: true };
   });
 
@@ -79,20 +132,32 @@ const orderSchema = z.object({
 
 export const submitOrderRequest = createServerFn({ method: "POST" })
   .validator((input) => orderSchema.parse(input))
-  .handler(async ({ data, context }) => {
-    const base44 = context.getBase44();
-    const record = await base44.entities.OrderRequest.create({
+  .handler(async ({ data }) => {
+    const { data: record, error } = await supabase
+      .from("order_requests")
+      .insert({
+        reference: data.reference,
+        customer_name: data.customer_name,
+        customer_email: data.customer_email,
+        phone: data.phone,
+        aviary_name: data.aviary_name,
+        country: data.country,
+        message: data.message,
+        items: data.items,
+        privacy_consent: true,
+        newsletter_consent: data.newsletter_consent,
+        status: "nuova",
+      })
+      .select("id")
+      .single();
+
+    if (error) {
+      throw new Error(`Errore invio richiesta: ${error.message}`);
+    }
+
+    return {
+      ok: true,
+      id: record.id,
       reference: data.reference,
-      customer_name: data.customer_name,
-      customer_email: data.customer_email,
-      phone: data.phone,
-      aviary_name: data.aviary_name,
-      country: data.country,
-      message: data.message,
-      items: data.items,
-      privacy_consent: true,
-      newsletter_consent: data.newsletter_consent,
-      status: "nuova",
-    });
-    return { ok: true, id: record.id, reference: data.reference };
+    };
   });
