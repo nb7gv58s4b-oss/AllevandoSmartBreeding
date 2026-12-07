@@ -66,10 +66,10 @@ export function LoginPage() {
       }
 
       if (data.user?.app_metadata?.role === "admin") {
-        await supabase.auth.signOut();
-        throw new Error(
-          "L'autenticazione a due fattori non è ancora configurata per l'amministratore. Contatta l'assistenza.",
+        window.location.assign(
+          `/mfa?setup=1&returnTo=${encodeURIComponent(returnTo)}`,
         );
+        return;
       }
 
       window.location.assign(returnTo);
@@ -177,10 +177,7 @@ export function LoginPage() {
       title="Welcome back"
       subtitle="Log in to your account"
     >
-      <GoogleButton
-        returnTo={returnTo}
-        onError={setError}
-      />
+      <GoogleButton returnTo={returnTo} onError={setError} />
 
       <OrDivider />
 
