@@ -1,7 +1,8 @@
+
 import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Pencil, Plus, Trash2 } from "lucide-react";
-import { base44 } from "@/api/base44Client";
+import { supabase } from "@/lib/supabase";
 import {
   Dialog,
   DialogContent,
@@ -47,8 +48,19 @@ function AdminProducts() {
   const [saving, setSaving] = useState(false);
 
   const load = async () => {
-    const page = await base44.entities.Product.list({ sort: "sort_order", limit: 100 });
-    setProducts(page.items ?? []);
+    const { data, error } = await supabase
+      .from("products")
+      .select("*")
+      .order("sort_order", { ascending: true })
+      .limit(100);
+
+    if (error) {
+      console.error("Errore caricamento prodotti:", error);
+      window.alert("Impossibile caricare i prodotti. Riprova.");
+      return;
+    }
+
+    setProducts(data ?? []);
   };
 
   useEffect(() => {
@@ -75,39 +87,70 @@ function AdminProducts() {
   const save = async (event) => {
     event.preventDefault();
     setSaving(true);
-    const payload = {
-      name: form.name,
-      slug: form.slug || slugify(form.name),
-      category: form.category,
-      unit: form.unit,
-      price: form.price === "" ? null : Number(form.price),
-      price_note: form.price_note,
-      availability: form.availability,
-      short_description: form.short_description,
-      description: form.description,
-      image_url: form.image_url,
-      features: form.features
-        .split("\n")
-        .map((line) => line.trim())
-        .filter(Boolean),
-      sort_order: Number(form.sort_order) || 0,
-      active: form.active,
-    };
-    if (editingId) await base44.entities.Product.update(editingId, payload);
-    else await base44.entities.Product.create(payload);
-    setSaving(false);
-    setOpen(false);
-    await load();
+
+    try {
+      const payload = {
+        name: form.name,
+        slug: form.slug || slugify(form.name),
+        category: form.category,
+        unit: form.unit,
+        price: form.price === "" ? null : Number(form.price),
+        price_note: form.price_note,
+        availability: form.availability,
+        short_description: form.short_description,
+        description: form.description,
+        image_url: form.image_url,
+        features: form.features
+          .split("\n")
+          .map((line) => line.trim())
+          .filter(Boolean),
+        sort_order: Number(form.sort_order) || 0,
+        active: form.active,
+      };
+
+      const { error } = editingId
+        ? await supabase.from("products").update(payload).eq("id", editingId)
+        : await supabase.from("products").insert(payload);
+
+      if (error) {
+        console.error("Errore salvataggio prodotto:", error);
+        window.alert(`Errore durante il salvataggio: ${error.message}`);
+        return;
+      }
+
+      setOpen(false);
+      await load();
+    } catch (error) {
+      console.error("Errore imprevisto:", error);
+      window.alert("Si è verificato un errore durante il salvataggio.");
+    } finally {
+      setSaving(false);
+    }
   };
 
   const remove = async (product) => {
     if (!window.confirm(`Eliminare “${product.name}”?`)) return;
-    await base44.entities.Product.delete(product.id);
+
+    const { error } = await supabase
+      .from("products")
+      .delete()
+      .eq("id", product.id);
+
+    if (error) {
+      console.error("Errore eliminazione prodotto:", error);
+      window.alert(`Errore durante l'eliminazione: ${error.message}`);
+      return;
+    }
+
     await load();
   };
 
   const set = (field) => (event) => {
-    const value = event.target.type === "checkbox" ? event.target.checked : event.target.value;
+    const value =
+      event.target.type === "checkbox"
+        ? event.target.checked
+        : event.target.value;
+
     setForm((prev) => ({ ...prev, [field]: value }));
   };
 
