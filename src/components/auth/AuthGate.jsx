@@ -49,12 +49,13 @@ export async function requireSignedIn({ context, location }) {
         assurance?.currentLevel !== "aal2" ||
         !hasVerifiedTotp
       ) {
-        const destination = hasVerifiedTotp
-          ? "/mfa?verify=1"
-          : "/mfa?setup=1";
-
         throw redirect({
-          href: `${destination}&returnTo=${encodeURIComponent(location.href)}`,
+          to: "/mfa",
+          search: {
+            setup: hasVerifiedTotp ? undefined : "1",
+            verify: hasVerifiedTotp ? "1" : undefined,
+            returnTo: location.href,
+          },
           reloadDocument: true,
         });
       }
