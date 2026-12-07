@@ -1,7 +1,8 @@
+
 import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { ChevronDown, Trash2 } from "lucide-react";
-import { base44 } from "@/api/base44Client";
+import { supabase } from "@/lib/supabase";
 
 const STATUS = [
   { value: "nuova", label: "Nuova" },
@@ -31,8 +32,19 @@ function AdminRequests() {
   const [filter, setFilter] = useState("tutte");
 
   const load = async () => {
-    const page = await base44.entities.OrderRequest.list({ sort: "-created_date", limit: 100 });
-    setRequests(page.items ?? []);
+    const { data, error } = await supabase
+      .from("order_requests")
+      .select("*")
+      .order("created_at", { ascending: false })
+      .limit(100);
+
+    if (error) {
+      console.error("Errore caricamento richieste:", error);
+      window.alert("Impossibile caricare le richieste. Riprova.");
+      return;
+    }
+
+    setRequests(data ?? []);
   };
 
   useEffect(() => {
@@ -40,22 +52,51 @@ function AdminRequests() {
   }, []);
 
   const changeStatus = async (request, status) => {
-    await base44.entities.OrderRequest.update(request.id, { status });
+    const { error } = await supabase
+      .from("order_requests")
+      .update({ status })
+      .eq("id", request.id);
+
+    if (error) {
+      console.error("Errore aggiornamento stato:", error);
+      window.alert(`Errore durante l'aggiornamento: ${error.message}`);
+      return;
+    }
+
     await load();
   };
 
   const remove = async (request) => {
     if (!window.confirm(`Eliminare la richiesta ${request.reference}?`)) return;
-    await base44.entities.OrderRequest.delete(request.id);
+
+    const { error } = await supabase
+      .from("order_requests")
+      .delete()
+      .eq("id", request.id);
+
+    if (error) {
+      console.error("Errore eliminazione richiesta:", error);
+      window.alert(`Errore durante l'eliminazione: ${error.message}`);
+      return;
+    }
+
+    if (expanded === request.id) {
+      setExpanded(null);
+    }
+
     await load();
   };
 
   const visible =
-    filter === "tutte" ? requests : requests.filter((request) => request.status === filter);
+    filter === "tutte"
+      ? requests
+      : requests.filter((request) => request.status === filter);
 
   return (
     <div>
-      <h1 className="font-heading text-3xl font-medium text-deep">Richieste di acquisto</h1>
+      <h1 className="font-heading text-3xl font-medium text-deep">
+        Richieste di acquisto
+      </h1>
       <p className="mt-1.5 text-[13px] text-muted-foreground">
         Le richieste inviate dal carrello del sito, con i formati selezionati.
       </p>
@@ -83,12 +124,18 @@ function AdminRequests() {
             Nessuna richiesta in questa vista.
           </div>
         )}
+
         {visible.map((request) => (
-          <article key={request.id} className="rounded-2xl border border-deep/10 bg-white">
+          <article
+            key={request.id}
+            className="rounded-2xl border border-deep/10 bg-white"
+          >
             <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
               <button
                 type="button"
-                onClick={() => setExpanded(expanded === request.id ? null : request.id)}
+                onClick={() =>
+                  setExpanded(expanded === request.id ? null : request.id)
+                }
                 className="flex min-w-0 flex-1 items-center gap-3 text-left"
               >
                 <ChevronDown
@@ -104,14 +151,17 @@ function AdminRequests() {
                     </span>
                   </p>
                   <p className="truncate text-[12px] text-muted-foreground">
-                    {request.customer_email} · {formatDate(request.created_date)}
+                    {request.customer_email} · {formatDate(request.created_at)}
                   </p>
                 </div>
               </button>
+
               <div className="flex items-center gap-2">
                 <select
                   value={request.status}
-                  onChange={(event) => changeStatus(request, event.target.value)}
+                  onChange={(event) =>
+                    changeStatus(request, event.target.value)
+                  }
                   className="rounded-full border border-deep/15 bg-ivory px-3 py-1.5 text-[11px] uppercase tracking-[0.1em] text-deep"
                 >
                   {STATUS.map((status) => (
@@ -120,6 +170,7 @@ function AdminRequests() {
                     </option>
                   ))}
                 </select>
+
                 <button
                   type="button"
                   onClick={() => remove(request)}
@@ -139,15 +190,25 @@ function AdminRequests() {
                       <span>
                         {item.quantity} × {item.name}
                       </span>
-                      <span className="text-muted-foreground">{item.unit}</span>
+                      <span className="text-muted-foreground">
+                        {item.unit}
+                      </span>
                     </li>
                   ))}
                 </ul>
+
                 <dl className="mt-4 grid gap-2 sm:grid-cols-2">
-                  {request.phone && <Detail label="Telefono" value={request.phone} />}
-                  {request.aviary_name && <Detail label="Allevamento" value={request.aviary_name} />}
-                  {request.country && <Detail label="Paese" value={request.country} />}
+                  {request.phone && (
+                    <Detail label="Telefono" value={request.phone} />
+                  )}
+                  {request.aviary_name && (
+                    <Detail label="Allevamento" value={request.aviary_name} />
+                  )}
+                  {request.country && (
+                    <Detail label="Paese" value={request.country} />
+                  )}
                 </dl>
+
                 {request.message && (
                   <p className="mt-4 rounded-xl bg-ivory px-4 py-3 leading-relaxed">
                     {request.message}
@@ -165,7 +226,9 @@ function AdminRequests() {
 function Detail({ label, value }) {
   return (
     <div>
-      <dt className="text-[10px] uppercase tracking-[0.12em] text-muted-foreground">{label}</dt>
+      <dt className="text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+        {label}
+      </dt>
       <dd className="mt-0.5">{value}</dd>
     </div>
   );
