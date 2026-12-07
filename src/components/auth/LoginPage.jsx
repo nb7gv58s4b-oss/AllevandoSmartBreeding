@@ -1,6 +1,6 @@
 
-import { Lock, LogIn, Mail } from "lucide-react";
 import { useState } from "react";
+import { Lock, LogIn, Mail, ShieldCheck } from "lucide-react";
 import { AuthLayout } from "@/components/auth/AuthLayout";
 import {
   AuthError,
@@ -11,6 +11,7 @@ import {
 } from "@/components/auth/parts";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Button } from "@/components/ui/button";
 import { supabase } from "@/lib/supabase";
 import { safeReturnTo } from "@/lib/authReturnTo";
 
@@ -19,33 +20,155 @@ export function LoginPage() {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [code, setCode] = useState("");
+  const [factorId, setFactorId] = useState(null);
+  const [challengeId, setChallengeId] = useState(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
   async function submit(e) {
     e.preventDefault();
-
     setError("");
     setBusy(true);
 
     try {
-      const { error: loginError } =
+      const { data, error: loginError } =
         await supabase.auth.signInWithPassword({
           email: email.trim(),
           password,
         });
 
-      if (loginError) {
-        throw loginError;
+      if (loginError) throw loginError;
+
+      const { data: factorsData, error: factorsError } =
+        await supabase.auth.mfa.listFactors();
+
+      if (factorsError) throw factorsError;
+
+      const verifiedFactors = factorsData?.totp?.filter(
+        (factor) => factor.status === "verified",
+      ) ?? [];
+
+      if (verifiedFactors.length > 0) {
+        const factor = verifiedFactors[0];
+
+        const { data: challengeData, error: challengeError } =
+          await supabase.auth.mfa.challenge({
+            factorId: factor.id,
+          });
+
+        if (challengeError) throw challengeError;
+
+        setFactorId(factor.id);
+        setChallengeId(challengeData.id);
+        setBusy(false);
+        return;
       }
 
-      window.location.href = returnTo;
+      if (data.user?.app_metadata?.role === "admin") {
+        await supabase.auth.signOut();
+        throw new Error(
+          "L'autenticazione a due fattori non è ancora configurata per l'amministratore. Contatta l'assistenza.",
+        );
+      }
+
+      window.location.assign(returnTo);
     } catch (err) {
-      setError(
-        err.message || "Email o password non corretti"
-      );
+      setError(err.message || "Email o password non corrette");
       setBusy(false);
     }
+  }
+
+  async function verifyCode(e) {
+    e.preventDefault();
+
+    if (!factorId || !challengeId || code.length !== 6) return;
+
+    setError("");
+    setBusy(true);
+
+    try {
+      const { error: verifyError } =
+        await supabase.auth.mfa.verify({
+          factorId,
+          challengeId,
+          code,
+        });
+
+      if (verifyError) throw verifyError;
+
+      const { data: aalData, error: aalError } =
+        await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+
+      if (aalError) throw aalError;
+
+      if (aalData.currentLevel !== "aal2") {
+        throw new Error("Verifica a due fattori non completata.");
+      }
+
+      window.location.assign(returnTo);
+    } catch (err) {
+      setError(err.message || "Codice non valido. Riprova.");
+      setCode("");
+      setBusy(false);
+    }
+  }
+
+  if (factorId && challengeId) {
+    return (
+      <AuthLayout
+        icon={ShieldCheck}
+        title="Two-factor authentication"
+        subtitle="Enter the 6-digit code from your authenticator app"
+      >
+        <AuthError>{error}</AuthError>
+
+        <form onSubmit={verifyCode} className="space-y-4">
+          <div className="space-y-2">
+            <Label htmlFor="mfa-code">Authentication code</Label>
+            <Input
+              id="mfa-code"
+              type="text"
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              autoFocus
+              maxLength={6}
+              placeholder="000000"
+              value={code}
+              onChange={(e) =>
+                setCode(e.target.value.replace(/\D/g, "").slice(0, 6))
+              }
+              className="h-12 text-center text-xl tracking-[0.4em]"
+              required
+            />
+          </div>
+
+          <Button
+            type="submit"
+            className="w-full h-12"
+            disabled={busy || code.length !== 6}
+          >
+            {busy ? "Verifying..." : "Verify"}
+          </Button>
+
+          <Button
+            type="button"
+            variant="outline"
+            className="w-full h-11"
+            disabled={busy}
+            onClick={async () => {
+              await supabase.auth.signOut();
+              setFactorId(null);
+              setChallengeId(null);
+              setCode("");
+              setError("");
+            }}
+          >
+            Back to login
+          </Button>
+        </form>
+      </AuthLayout>
+    );
   }
 
   return (
@@ -66,13 +189,8 @@ export function LoginPage() {
       <form onSubmit={submit} className="space-y-4">
         <div className="space-y-2">
           <Label htmlFor="login-email">Email</Label>
-
           <div className="relative">
-            <Mail
-              className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
-              aria-hidden="true"
-            />
-
+            <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               id="login-email"
               type="email"
@@ -89,10 +207,7 @@ export function LoginPage() {
 
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <Label htmlFor="login-password">
-              Password
-            </Label>
-
+            <Label htmlFor="login-password">Password</Label>
             <AuthLink
               to="/forgot-password"
               returnTo={returnTo}
@@ -103,11 +218,7 @@ export function LoginPage() {
           </div>
 
           <div className="relative">
-            <Lock
-              className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
-              aria-hidden="true"
-            />
-
+            <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               id="login-password"
               type="password"
@@ -121,10 +232,7 @@ export function LoginPage() {
           </div>
         </div>
 
-        <SubmitButton
-          busy={busy}
-          busyLabel="Logging in..."
-        >
+        <SubmitButton busy={busy} busyLabel="Logging in...">
           Log in
         </SubmitButton>
       </form>
