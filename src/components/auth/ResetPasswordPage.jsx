@@ -1,7 +1,7 @@
 
 import { Link } from "@tanstack/react-router";
 import { AlertTriangle, Lock } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { AuthLayout } from "@/components/auth/AuthLayout";
 import { AuthError, SubmitButton } from "@/components/auth/parts";
@@ -16,7 +16,7 @@ export function ResetPasswordPage() {
   const [sessionReady, setSessionReady] = useState(false);
   const [checking, setChecking] = useState(true);
 
-  useState(() => {
+  useEffect(() => {
     let active = true;
 
     async function verifyRecoverySession() {
@@ -25,7 +25,9 @@ export function ResetPasswordPage() {
       if (!active) return;
 
       if (error || !data.session) {
-        setError("This password reset link is invalid or has expired. Please request a new one.");
+        setError(
+          "This password reset link is invalid or has expired. Please request a new one."
+        );
       } else {
         setSessionReady(true);
       }
@@ -38,7 +40,7 @@ export function ResetPasswordPage() {
     return () => {
       active = false;
     };
-  });
+  }, []);
 
   async function submit(e) {
     e.preventDefault();
@@ -91,13 +93,17 @@ export function ResetPasswordPage() {
         title="Invalid reset link"
         subtitle="This password reset link is missing or invalid"
         footer={
-          <Link to="/forgot-password" className="font-medium text-primary hover:underline">
+          <Link
+            to="/forgot-password"
+            className="font-medium text-primary hover:underline"
+          >
             Request a new link
           </Link>
         }
       >
         <p className="text-center text-sm text-foreground">
-          {error || "The link you used appears to be incomplete. Please request a new password reset email."}
+          {error ||
+            "The link you used appears to be incomplete. Please request a new password reset email."}
         </p>
       </AuthLayout>
     );
