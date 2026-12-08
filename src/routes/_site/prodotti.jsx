@@ -1,8 +1,9 @@
 
+import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import PageHeader from "@/components/site/PageHeader";
 import ProductCard from "@/components/shop/ProductCard";
-import { PRODUCTS } from "@/data/products";
+import { supabase } from "@/lib/supabase";
 
 export const Route = createFileRoute("/_site/prodotti")({
   head: () => ({
@@ -19,9 +20,41 @@ export const Route = createFileRoute("/_site/prodotti")({
 });
 
 function ProductsPage() {
-  const products = PRODUCTS
-    .filter((product) => product.active)
-    .sort((a, b) => a.sort_order - b.sort_order);
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function loadProducts() {
+      try {
+        const { data, error } = await supabase
+          .from("products")
+          .select("*")
+          .eq("active", true)
+          .order("sort_order", { ascending: true });
+
+        if (error) throw error;
+
+        if (!cancelled) {
+          setProducts(data ?? []);
+          setError(false);
+        }
+      } catch (err) {
+        console.error("Errore caricamento catalogo prodotti:", err);
+        if (!cancelled) setError(true);
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    }
+
+    loadProducts();
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   return (
     <>
@@ -41,11 +74,25 @@ function ProductsPage() {
             </p>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {products.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
+          {loading ? (
+            <p className="py-10 text-center text-[13px] text-muted-foreground">
+              Caricamento prodotti…
+            </p>
+          ) : error ? (
+            <p className="py-10 text-center text-[13px] text-muted-foreground">
+              Non è stato possibile caricare il catalogo. Riprova più tardi.
+            </p>
+          ) : products.length === 0 ? (
+            <p className="py-10 text-center text-[13px] text-muted-foreground">
+              Al momento non ci sono prodotti disponibili.
+            </p>
+          ) : (
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {products.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          )}
         </div>
       </section>
     </>
