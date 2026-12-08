@@ -33,6 +33,7 @@ export const Route = createFileRoute("/_site/contatti")({
 function ContactPage() {
   const [form, setForm] = useState(EMPTY_FORM);
   const [sent, setSent] = useState(false);
+  const [emailWarning, setEmailWarning] = useState(false);
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
@@ -50,6 +51,7 @@ function ContactPage() {
     event.preventDefault();
     setError("");
     setSent(false);
+    setEmailWarning(false);
 
     if (submitting) return;
 
@@ -61,13 +63,18 @@ function ContactPage() {
     setSubmitting(true);
 
     try {
+      const name = form.name.trim();
+      const email = form.email.trim();
+      const subject = form.subject.trim();
+      const message = form.message.trim();
+
       const { error: insertError } = await supabase
         .from("contact_messages")
         .insert({
-          name: form.name.trim(),
-          email: form.email.trim(),
-          subject: form.subject.trim() || null,
-          message: form.message.trim(),
+          name,
+          email,
+          subject: subject || null,
+          message,
           privacy_consent: true,
           status: "nuovo",
         });
@@ -75,12 +82,38 @@ function ContactPage() {
       if (insertError) {
         console.error("Errore salvataggio messaggio:", insertError);
         throw new Error(
-          "Non è stato possibile inviare il messaggio. Riprova tra qualche istante."
+          "Non è stato possibile salvare il messaggio. Riprova tra qualche istante."
         );
+      }
+
+      let notificationFailed = false;
+
+      try {
+        const { data, error: notificationError } =
+          await supabase.functions.invoke("send-contact-notification", {
+            body: {
+              name,
+              email,
+              subject,
+              message,
+            },
+          });
+
+        if (notificationError || !data?.success) {
+          console.error(
+            "Errore notifica email:",
+            notificationError || data
+          );
+          notificationFailed = true;
+        }
+      } catch (notificationError) {
+        console.error("Errore chiamata notifica:", notificationError);
+        notificationFailed = true;
       }
 
       setForm(EMPTY_FORM);
       setSent(true);
+      setEmailWarning(notificationFailed);
     } catch (err) {
       console.error("Errore modulo contatti:", err);
       setError(
@@ -175,11 +208,21 @@ function ContactPage() {
             </div>
 
             {sent && (
-              <p className="mt-4 flex items-start gap-2 rounded-xl border border-forest/25 bg-forest/5 px-4 py-3 text-[13px] text-forest">
-                <Check className="mt-0.5 h-4 w-4 shrink-0" />
-                Messaggio inviato correttamente! Grazie per averci contattato.
-                Ti risponderemo all'indirizzo email indicato.
-              </p>
+              <div className="mt-4 rounded-xl border border-forest/25 bg-forest/5 px-4 py-3 text-[13px] text-forest">
+                <p className="flex items-start gap-2">
+                  <Check className="mt-0.5 h-4 w-4 shrink-0" />
+                  Messaggio inviato correttamente! Grazie per averci
+                  contattato. Ti risponderemo all'indirizzo email indicato.
+                </p>
+
+                {emailWarning && (
+                  <p className="mt-2 text-amber-800">
+                    Il messaggio è stato registrato, ma la notifica email
+                    interna non è partita. La richiesta è comunque presente
+                    nell'area amministrativa.
+                  </p>
+                )}
+              </div>
             )}
 
             {error && (
