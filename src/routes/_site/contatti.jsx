@@ -3,8 +3,17 @@ import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Check, Mail, Instagram, Facebook, MapPin } from "lucide-react";
 import PageHeader from "@/components/site/PageHeader";
+import { supabase } from "@/lib/supabase";
 
 const CONTACT_EMAIL = "info@allevandosmartbreeding.it";
+
+const EMPTY_FORM = {
+  name: "",
+  email: "",
+  subject: "",
+  message: "",
+  privacy_consent: false,
+};
 
 export const Route = createFileRoute("/_site/contatti")({
   head: () => ({
@@ -13,7 +22,7 @@ export const Route = createFileRoute("/_site/contatti")({
       {
         name: "description",
         content:
-          "Contatta ALLEVANDO Smart Breeding™ per informazioni sulle schede di cova intelligenti NFC, disponibilità e ordini.",
+          "Contatta ALLEVANDO Smart Breeding™ per informazioni sulle Smart Card NFC, disponibilità e ordini.",
       },
       { property: "og:title", content: "Contatti — ALLEVANDO Smart Breeding™" },
     ],
@@ -22,41 +31,64 @@ export const Route = createFileRoute("/_site/contatti")({
 });
 
 function ContactPage() {
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    subject: "",
-    message: "",
-    privacy_consent: false,
-  });
+  const [form, setForm] = useState(EMPTY_FORM);
   const [sent, setSent] = useState(false);
+  const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
   const update = (field) => (event) => {
     const value =
       event.target.type === "checkbox"
         ? event.target.checked
         : event.target.value;
+
     setForm((prev) => ({ ...prev, [field]: value }));
+    setError("");
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
+    setError("");
+    setSent(false);
 
-    if (!form.privacy_consent) return;
+    if (submitting) return;
 
-    const subject = form.subject || "Richiesta informazioni ALLEVANDO";
-    const body = [
-      `Nome: ${form.name}`,
-      `Email: ${form.email}`,
-      "",
-      "Messaggio:",
-      form.message,
-    ].join("\n");
+    if (!form.privacy_consent) {
+      setError("Per inviare il messaggio devi accettare l'informativa privacy.");
+      return;
+    }
 
-    window.location.href =
-      `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setSubmitting(true);
 
-    setSent(true);
+    try {
+      const { error: insertError } = await supabase
+        .from("contact_messages")
+        .insert({
+          name: form.name.trim(),
+          email: form.email.trim(),
+          subject: form.subject.trim() || null,
+          message: form.message.trim(),
+          privacy_consent: true,
+          status: "nuovo",
+        });
+
+      if (insertError) {
+        console.error("Errore salvataggio messaggio:", insertError);
+        throw new Error(
+          "Non è stato possibile inviare il messaggio. Riprova tra qualche istante."
+        );
+      }
+
+      setForm(EMPTY_FORM);
+      setSent(true);
+    } catch (err) {
+      console.error("Errore modulo contatti:", err);
+      setError(
+        err.message || "Si è verificato un errore durante l'invio."
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -64,23 +96,51 @@ function ContactPage() {
       <PageHeader
         eyebrow="Contatti"
         title="Parliamo del tuo allevamento."
-        intro="Domande sulle schede Smart Breeding, disponibilità, formati o personalizzazione del marchio: scrivici e ti risponderemo personalmente."
+        intro="Domande sulle Smart Card, disponibilità, formati o personalizzazione del marchio: scrivici e ti risponderemo personalmente."
       />
 
       <section className="bg-ivory">
         <div className="wrap grid gap-10 py-14 lg:grid-cols-[1fr_0.85fr] lg:gap-16 lg:py-20">
-          <form onSubmit={handleSubmit} className="rounded-2xl border border-deep/10 bg-white p-6 lg:p-8">
-            <h2 className="font-heading text-2xl font-medium text-deep">Scrivici</h2>
+          <form
+            onSubmit={handleSubmit}
+            className="rounded-2xl border border-deep/10 bg-white p-6 lg:p-8"
+          >
+            <h2 className="font-heading text-2xl font-medium text-deep">
+              Scrivici
+            </h2>
+
             <div className="mt-5 space-y-4">
               <div className="grid gap-4 sm:grid-cols-2">
-                <Field label="Nome *" value={form.name} onChange={update("name")} required />
-                <Field label="Email *" type="email" value={form.email} onChange={update("email")} required />
+                <Field
+                  label="Nome *"
+                  value={form.name}
+                  onChange={update("name")}
+                  required
+                />
+
+                <Field
+                  label="Email *"
+                  type="email"
+                  value={form.email}
+                  onChange={update("email")}
+                  required
+                />
               </div>
-              <Field label="Oggetto" value={form.subject} onChange={update("subject")} />
+
+              <Field
+                label="Oggetto"
+                value={form.subject}
+                onChange={update("subject")}
+              />
+
               <div>
-                <label className="eyebrow text-muted-foreground" htmlFor="contact-message">
+                <label
+                  className="eyebrow text-muted-foreground"
+                  htmlFor="contact-message"
+                >
                   Messaggio *
                 </label>
+
                 <textarea
                   id="contact-message"
                   rows={6}
@@ -91,6 +151,7 @@ function ContactPage() {
                   placeholder="Raccontaci il tuo allevamento e cosa ti interessa sapere…"
                 />
               </div>
+
               <label className="flex items-start gap-3 text-[12px] leading-relaxed text-muted-foreground">
                 <input
                   type="checkbox"
@@ -99,9 +160,13 @@ function ContactPage() {
                   className="mt-0.5 h-4 w-4 rounded border-deep/30 accent-forest"
                   required
                 />
+
                 <span>
                   Ho letto l'
-                  <Link to="/privacy" className="text-forest underline underline-offset-2">
+                  <Link
+                    to="/privacy"
+                    className="text-forest underline underline-offset-2"
+                  >
                     informativa privacy
                   </Link>{" "}
                   e acconsento al trattamento dei dati. *
@@ -112,33 +177,49 @@ function ContactPage() {
             {sent && (
               <p className="mt-4 flex items-start gap-2 rounded-xl border border-forest/25 bg-forest/5 px-4 py-3 text-[13px] text-forest">
                 <Check className="mt-0.5 h-4 w-4 shrink-0" />
-                Si è aperta la tua app di posta con il messaggio già preparato. Controlla e premi Invia.
+                Messaggio inviato correttamente! Grazie per averci contattato.
+                Ti risponderemo all'indirizzo email indicato.
+              </p>
+            )}
+
+            {error && (
+              <p className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[13px] text-red-700">
+                {error}
               </p>
             )}
 
             <button
               type="submit"
-              className="mt-6 w-full rounded-full bg-forest px-6 py-3.5 text-[12px] font-medium uppercase tracking-[0.14em] text-ivory transition hover:bg-deep"
+              disabled={submitting}
+              className="mt-6 w-full rounded-full bg-forest px-6 py-3.5 text-[12px] font-medium uppercase tracking-[0.14em] text-ivory transition hover:bg-deep disabled:cursor-not-allowed disabled:opacity-50"
             >
-              Prepara messaggio
+              {submitting ? "Invio in corso..." : "Invia messaggio"}
             </button>
           </form>
 
           <aside className="space-y-6">
             <div className="rounded-2xl border border-deep/10 bg-white p-6">
               <p className="eyebrow text-forest">Contatti diretti</p>
+
               <ul className="mt-4 space-y-4 text-[14px]">
                 <li className="flex items-start gap-3">
                   <Mail className="mt-0.5 h-4 w-4 text-terracotta" />
-                  <a href={`mailto:${CONTACT_EMAIL}`} className="text-deep hover:text-forest">
+                  <a
+                    href={`mailto:${CONTACT_EMAIL}`}
+                    className="text-deep hover:text-forest"
+                  >
                     {CONTACT_EMAIL}
                   </a>
                 </li>
+
                 <li className="flex items-start gap-3">
                   <MapPin className="mt-0.5 h-4 w-4 text-terracotta" />
-                  <span className="text-deep/80">Contattaci per informazioni</span>
+                  <span className="text-deep/80">
+                    Contattaci per informazioni
+                  </span>
                 </li>
               </ul>
+
               <div className="mt-5 flex gap-2">
                 <a
                   href="https://www.instagram.com/allevandosmartbreeding/"
@@ -149,6 +230,7 @@ function ContactPage() {
                 >
                   <Instagram className="h-4 w-4" />
                 </a>
+
                 <a
                   href="https://www.facebook.com/profile.php?id=61596574475169"
                   target="_blank"
@@ -164,7 +246,9 @@ function ContactPage() {
             <div className="rounded-2xl border border-deep/10 bg-deep p-6 text-ivory">
               <p className="eyebrow text-ivory/55">Stato del progetto</p>
               <p className="mt-3 text-[14px] leading-relaxed text-ivory/80">
-                Le Smart Card ALLEVANDO sono disponibili su richiesta. Scrivici per informazioni su formati, disponibilità e preventivi.
+                Le Smart Card ALLEVANDO sono disponibili su richiesta.
+                Scrivici per informazioni su formati, disponibilità e
+                preventivi.
               </p>
             </div>
           </aside>
@@ -174,7 +258,13 @@ function ContactPage() {
   );
 }
 
-function Field({ label, value, onChange, type = "text", required = false }) {
+function Field({
+  label,
+  value,
+  onChange,
+  type = "text",
+  required = false,
+}) {
   return (
     <div>
       <label className="eyebrow text-muted-foreground">{label}</label>
