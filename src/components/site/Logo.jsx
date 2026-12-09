@@ -10,7 +10,7 @@ export default function Logo({ className = "" }) {
         src={LOGO_FULL}
         alt="ALLEVANDO — Il gestionale degli allevatori, per gli allevatori"
         fittingType="fit"
-        className="h-12 w-auto sm:h-14"
+        className="h-16 w-auto sm:h-20"
       />
     </span>
   );
