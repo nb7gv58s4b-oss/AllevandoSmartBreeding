@@ -15,22 +15,12 @@ if (!rootElement) {
   throw new Error("Elemento root non trovato");
 }
 
-const isLoginPage = window.location.pathname === "/login";
-
-const app = (
-  <QueryClientProvider client={router.options.context.queryClient}>
-    {isLoginPage ? (
-      <RouterProvider router={router} />
-    ) : (
+createRoot(rootElement).render(
+  <React.StrictMode>
+    <QueryClientProvider client={router.options.context.queryClient}>
       <AuthProvider>
         <RouterProvider router={router} />
       </AuthProvider>
-    )}
-  </QueryClientProvider>
-);
-
-createRoot(rootElement).render(
-  <React.StrictMode>
-    {app}
+    </QueryClientProvider>
   </React.StrictMode>
 );
