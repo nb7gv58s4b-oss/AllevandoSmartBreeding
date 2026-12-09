@@ -15,8 +15,8 @@ const STEPS = [
   },
   {
     n: "02",
-    title: "Avvicina lo smartphone alla scheda",
-    text: "Avvicina il telefono alla Smart Card: il chip NFC apre direttamente il collegamento alla pagina dedicata. Non devi installare applicazioni, cercare indirizzi o utilizzare menu complicati. Basta un semplice gesto, come per un pagamento contactless.",
+    title: "Avvicina lo smartphone",
+    text: "Avvicina il telefono alla Smart Card: il chip NFC ti collega direttamente al gestionale ALLEVANDO Smart Breeding™, aprendo la scheda digitale della coppia. Non devi installare applicazioni, cercare indirizzi o utilizzare menu complicati. Basta un semplice gesto, come per un pagamento contactless.",
     image:
       "https://media.base44.com/images/public/6afbe902735418e3d0251319/98a974083_Scansione_NFC_in_voliera_con_ALLEVANDO.png",
     alt: "Scansione NFC di una Smart Card ALLEVANDO con smartphone"
@@ -77,7 +77,7 @@ function HowItWorksPage() {
             to="/prodotti"
             className="inline-flex items-center gap-2 rounded-full bg-ivory px-6 py-3.5 text-[12px] font-medium uppercase tracking-[0.14em] text-deep transition hover:bg-white"
           >
-            Scopri le schede
+            Scopri le Smart Card
             <ArrowRight className="h-4 w-4" />
           </Link>
           <Link
