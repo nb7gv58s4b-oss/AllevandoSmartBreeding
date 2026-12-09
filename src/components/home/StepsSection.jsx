@@ -1,21 +1,22 @@
+
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 
 const STEPS = [
   {
     label: "01",
-    title: "Associa la scheda",
-    text: "Assegni la scheda a una coppia di riproduttori e registri i primi dati. Il tag NFC resta collegato a quella coppia.",
+    title: "Associa la Smart Card",
+    text: "Associa la Smart Card a una coppia di riproduttori e registra i primi dati nel gestionale ALLEVANDO Smart Breeding™. Il tag NFC resterà collegato a quella coppia.",
   },
   {
     label: "02",
     title: "Avvicina lo smartphone",
-    text: "Avvicini il telefono alla scheda: il chip NFC apre direttamente il foglio della coppia, senza cercare nulla.",
+    text: "Avvicina il telefono alla Smart Card: il chip NFC ti collega direttamente al gestionale ALLEVANDO Smart Breeding™, aprendo la scheda digitale della coppia.",
   },
   {
     label: "03",
     title: "Consulta e aggiorna",
-    text: "Annoti deposizioni, schiuse e note della covata. I dati restano ordinati e consultabili anche nelle stagioni successive.",
+    text: "Registra deposizioni, schiuse e note della covata direttamente nel gestionale. Tutti i dati restano organizzati, aggiornabili e consultabili anche nelle stagioni riproduttive successive.",
   },
 ];
 
