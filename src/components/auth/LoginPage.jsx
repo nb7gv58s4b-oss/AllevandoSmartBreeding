@@ -18,7 +18,6 @@ import { safeReturnTo } from "@/lib/authReturnTo";
 export function LoginPage() {
   const returnTo = safeReturnTo();
 
-  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [code, setCode] = useState("");
   const [factorId, setFactorId] = useState(null);
@@ -29,13 +28,19 @@ export function LoginPage() {
 
   async function submit(e) {
     e.preventDefault();
+
+    const form = e.currentTarget;
+    const submittedEmail = String(
+      new FormData(form).get("email") ?? ""
+    ).trim();
+
     setError("");
     setBusy(true);
 
     try {
       const { data, error: loginError } =
         await supabase.auth.signInWithPassword({
-          email: email.trim(),
+          email: submittedEmail,
           password,
         });
 
@@ -199,12 +204,11 @@ export function LoginPage() {
             <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               id="login-email"
+              name="email"
               type="email"
               autoComplete="email"
               autoFocus
               placeholder="you@example.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
               className="h-12 pl-10"
               required
             />
