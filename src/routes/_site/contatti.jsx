@@ -90,7 +90,7 @@ function ContactPage() {
 
       try {
         const { data, error: notificationError } =
-          await supabase.functions.invoke("send-contact-notification", {
+          await supabase.functions.invoke("send-contact-notification-", {
             body: {
               name,
               email,
