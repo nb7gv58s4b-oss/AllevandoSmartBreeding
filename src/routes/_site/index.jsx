@@ -1,3 +1,4 @@
+
 import { createFileRoute } from "@tanstack/react-router";
 import Hero from "@/components/home/Hero";
 import ProblemSection from "@/components/home/ProblemSection";
@@ -14,24 +15,29 @@ const SCHEMA = {
   name: "ALLEVANDO Smart Breeding",
   slogan: "Il futuro dell'allevamento, a portata di smartphone.",
   description:
-    "Schede di cova intelligenti con tecnologia NFC e gestione digitale delle covate per allevatori ornitologici.",
-  knowsAbout: ["Allevamento ornitologico", "Schema di cova NFC", "Smart Breeding"],
+    "Smart Card NFC collegate a un gestionale digitale per organizzare e gestire l'attività riproduttiva degli allevatori ornitologici.",
+  knowsAbout: [
+    "Allevamento ornitologico",
+    "Tecnologia NFC",
+    "Gestione digitale dell'allevamento",
+    "Gestione delle coppie e delle covate",
+  ],
 };
 
 export const Route = createFileRoute("/_site/")({
   head: () => ({
     meta: [
-      { title: "ALLEVANDO Smart Breeding™ | Schede di cova intelligenti NFC" },
+      { title: "ALLEVANDO Smart Breeding™ | Gestionale digitale per allevatori" },
       {
         name: "description",
         content:
-          "ALLEVANDO Smart Breeding™: schede di cova intelligenti con NFC per la gestione digitale delle covate. Il metodo per allevatori ornitologici che unisce carta e dati.",
+          "ALLEVANDO Smart Breeding™ unisce Smart Card NFC e gestionale digitale per organizzare e gestire coppie, covate e pulli del tuo allevamento ornitologico.",
       },
       { property: "og:title", content: "ALLEVANDO Smart Breeding™ — L'allevamento evolve" },
       {
         property: "og:description",
         content:
-          "La tecnologia incontra la passione per l'ornitologia: schede NFC e gestione digitale delle covate.",
+          "Smart Card NFC collegate al gestionale ALLEVANDO Smart Breeding™: la gestione digitale del tuo allevamento, semplice e immediata.",
       },
       { property: "og:type", content: "website" },
     ],
