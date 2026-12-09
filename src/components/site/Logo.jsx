@@ -1,8 +1,7 @@
+
 import { Image } from "@/components/ui/image";
 import { cn } from "@/lib/utils";
-
-const LOGO_FULL =
-  "https://base44.app/api/apps/6afbe902735418e3d0251319/files/mp/public/6afbe902735418e3d0251319/6fb2c965d_allevando-logo-reale.png";
+import LOGO_FULL from "@/assets/products/45A13FCD-CD3E-4CFC-9D68-7388557CABF5.PNG";
 
 export default function Logo({ className = "" }) {
   return (
