@@ -1,17 +1,64 @@
+
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Image } from "@/components/ui/image";
+import { supabase } from "@/lib/supabase";
 
 const HERO_IMAGE =
   "https://media.base44.com/images/public/6afbe902735418e3d0251319/6ff297592_generated_image.png";
 
+const DEFAULT_CONTENT = {
+  brand_name: "ALLEVANDO Smart Breeding",
+  brand_slogan: "Smart Breeding™ · Ornitologia",
+  home_title: "L'allevamento evolve. Anche il tuo metodo.",
+  home_description:
+    "Scopri ALLEVANDO Smart Breeding: la tecnologia incontra la passione per l'ornitologia.",
+};
+
 export default function Hero() {
+  const [content, setContent] = useState(DEFAULT_CONTENT);
+
+  useEffect(() => {
+    const loadContent = async () => {
+      const { data, error } = await supabase
+        .from("site_content")
+        .select("key, value")
+        .in("key", [
+          "brand_name",
+          "brand_slogan",
+          "home_title",
+          "home_description",
+        ]);
+
+      if (error) {
+        console.error("Errore caricamento contenuti homepage:", error);
+        return;
+      }
+
+      if (data) {
+        const updated = { ...DEFAULT_CONTENT };
+
+        data.forEach((item) => {
+          if (item.value?.trim()) {
+            updated[item.key] = item.value.trim();
+          }
+        });
+
+        setContent(updated);
+      }
+    };
+
+    loadContent();
+  }, []);
+
   return (
     <section className="relative overflow-hidden bg-deep text-ivory">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(90%_120%_at_22%_35%,rgba(24,92,69,0.75)_0%,rgba(13,61,45,0.25)_42%,rgba(13,61,45,0)_72%)]"
       />
+
       <div className="wrap relative">
         <div className="grid items-stretch gap-10 py-14 lg:grid-cols-[1fr_45%] lg:gap-14 lg:py-20">
           <div className="flex min-w-0 flex-col justify-between gap-10">
@@ -21,20 +68,22 @@ export default function Hero() {
                   <span className="h-1.5 w-1.5 rounded-full bg-terracotta" />
                   Smart Card disponibili
                 </span>
-                <span>Smart Breeding™ · Ornitologia</span>
+                <span>{content.brand_slogan}</span>
               </p>
-              <h1 className="mt-7 font-heading text-[clamp(2.6rem,7.4vw,5.4rem)] font-medium leading-[0.98] tracking-[-0.015em]">
-                L'allevamento evolve.
-                <br />
-                <span className="italic text-ivory/85">Anche il tuo metodo.</span>
+
+              <h1 className="mt-7 max-w-[18ch] font-heading text-[clamp(2.6rem,7.4vw,5.4rem)] font-medium leading-[0.98] tracking-[-0.015em]">
+                {content.home_title}
               </h1>
             </div>
 
             <div className="max-w-[34ch]">
               <p className="text-[16px] leading-relaxed text-ivory/75">
-                Scopri ALLEVANDO Smart Breeding: la tecnologia incontra la passione per
-                l'ornitologia.
+                {content.home_description.replace(
+                  "ALLEVANDO Smart Breeding",
+                  content.brand_name
+                )}
               </p>
+
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <Link
                   to="/prodotti"
@@ -43,6 +92,7 @@ export default function Hero() {
                   Scopri Smart Breeding
                   <ArrowRight className="h-4 w-4" strokeWidth={1.6} />
                 </Link>
+
                 <Link
                   to="/come-funziona"
                   className="inline-flex items-center gap-2 rounded-full px-2 py-3.5 text-[12px] font-medium uppercase tracking-[0.14em] text-ivory/70 underline-offset-4 transition hover:text-ivory hover:underline"
@@ -57,9 +107,10 @@ export default function Hero() {
             <div className="relative h-full overflow-hidden rounded-2xl border border-ivory/15 bg-forest/40">
               <Image
                 src={HERO_IMAGE}
-                alt="Scheda di cova intelligente ALLEVANDO accanto a uno smartphone in un allevamento ornitologico"
+                alt="Smart Card ALLEVANDO accanto a uno smartphone in un allevamento ornitologico"
                 className="h-full min-h-[320px] w-full lg:aspect-[602/628]"
               />
+
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute bottom-5 left-5 flex h-16 w-16 items-center justify-center"
@@ -69,8 +120,9 @@ export default function Hero() {
                 <span className="h-2 w-2 rounded-full bg-ivory" />
               </div>
             </div>
+
             <figcaption className="mt-3 flex items-center justify-between text-[11px] uppercase tracking-[0.16em] text-ivory/45">
-              <span>Scheda NFC + foglio digitale</span>
+              <span>Smart Card NFC + gestione digitale</span>
               <span>01 / 04</span>
             </figcaption>
           </figure>
