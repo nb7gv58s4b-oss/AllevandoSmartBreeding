@@ -1,10 +1,5 @@
 
-import {
-  HeadContent,
-  Outlet,
-  Scripts,
-  createRootRoute,
-} from "@tanstack/react-router";
+import { HeadContent, Outlet, createRootRoute } from "@tanstack/react-router";
 
 import { DefaultCatchBoundary } from "@/components/DefaultCatchBoundary";
 import { NotFound } from "@/components/NotFound";
@@ -46,29 +41,15 @@ export const Route = createRootRoute({
   }),
   errorComponent: DefaultCatchBoundary,
   notFoundComponent: () => <NotFound />,
-  shellComponent: RootDocument,
   component: RootComponent,
 });
 
 function RootComponent() {
   return (
     <>
+      <HeadContent />
       <Outlet />
       <Toaster />
     </>
-  );
-}
-
-function RootDocument({ children }) {
-  return (
-    <html lang="it" translate="no" className="notranslate">
-      <head>
-        <HeadContent />
-      </head>
-      <body data-react-root="true">
-        {children}
-        <Scripts />
-      </body>
-    </html>
   );
 }
