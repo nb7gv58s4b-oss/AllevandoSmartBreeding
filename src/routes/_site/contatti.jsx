@@ -18,7 +18,7 @@ const CONTACT_EMAIL = "info@allevandosmartbreeding.it";
 const CONTACT_PHONE = "3520080492";
 
 // Inserisci lo stesso numero senza +, spazi o trattini, ad esempio 393331234567.
-const WHATSAPP_NUMBER = "";
+const WHATSAPP_NUMBER = "+39 3520080492";
 
 const EMPTY_FORM = {
   name: "",
