@@ -6,10 +6,11 @@ import Logo from "@/components/site/Logo";
 import { useCart } from "@/components/cart/CartContext";
 
 const NAV = [
-  { label: "Prodotti", to: "/prodotti" },
+  { label: "Kit", to: "/prodotti" },
   { label: "Come funziona", to: "/come-funziona" },
   { label: "Tecnologia", to: "/tecnologia" },
   { label: "Chi siamo", to: "/chi-siamo" },
+  { label: "FAQ", to: "/faq" },
   { label: "Contatti", to: "/contatti" },
 ];
 
@@ -20,7 +21,7 @@ export default function SiteHeader() {
   return (
     <header
       translate="no"
-      className="notranslate sticky top-0 z-40 border-b border-deep/10 bg-ivory/90 backdrop-blur-md"
+      className="notranslate sticky top-0 z-40 border-b border-deep/10 bg-ivory"
     >
       <div className="wrap flex h-[72px] items-center justify-between gap-6">
         <Link
@@ -31,7 +32,7 @@ export default function SiteHeader() {
           <Logo />
         </Link>
 
-        <nav className="hidden items-center gap-7 lg:flex">
+        <nav className="hidden items-center gap-6 lg:flex">
           {NAV.map((item) => (
             <Link
               key={item.to}
@@ -59,16 +60,17 @@ export default function SiteHeader() {
           </Link>
 
           <Link
-            to="/contatti"
+            to="/prodotti"
             className="hidden rounded-full bg-forest px-5 py-3 text-[10px] font-medium uppercase tracking-[0.13em] text-ivory transition hover:bg-forest/90 sm:inline-flex"
           >
-            Richiedi informazioni
+            Vedi i kit
           </Link>
 
           <button
             type="button"
             onClick={() => setMenuOpen((value) => !value)}
             aria-label={menuOpen ? "Chiudi menu" : "Apri menu"}
+            aria-expanded={menuOpen}
             className="flex h-10 w-10 items-center justify-center rounded-full text-deep transition hover:bg-forest/10 lg:hidden"
           >
             {menuOpen ? (
