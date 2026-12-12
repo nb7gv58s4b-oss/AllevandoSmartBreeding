@@ -15,7 +15,7 @@ import { supabase } from "@/lib/supabase";
 const CONTACT_EMAIL = "info@allevandosmartbreeding.it";
 
 // Inserisci il numero completo con prefisso internazionale, ad esempio +39...
-const CONTACT_PHONE = "";
+const CONTACT_PHONE = "3520080492";
 
 // Inserisci lo stesso numero senza +, spazi o trattini, ad esempio 393331234567.
 const WHATSAPP_NUMBER = "";
