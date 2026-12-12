@@ -30,7 +30,7 @@ const FAQ_ITEMS = [
   },
   {
     title: "Serve una connessione a internet? Come si accede al gestionale?",
-    body: "Non devi installare un'app per utilizzare la Smart Card: avvicinando lo smartphone compatibile al chip NFC si apre il collegamento associato alla coppia. Per utilizzare il gestionale web ALLEVANDO è necessaria una connessione a internet.\n\nIl gestionale prevede modalità di accesso dedicate, distinte dalla semplice lettura della Smart Card. Le indicazioni operative vengono riportate nella conferma d'ordine.\n\n[DA COMPLETARE: descrizione sintetica delle modalità di accesso da mostrare prima dell'acquisto].",
+    body: "Non devi installare un'app per utilizzare la Smart Card: avvicinando lo smartphone compatibile al chip NFC si apre il collegamento associato alla coppia. Per utilizzare il gestionale web ALLEVANDO è necessaria una connessione a internet.\n\nIl gestionale prevede modalità di accesso dedicate, distinte dalla semplice lettura della Smart Card. Per conoscere la procedura di accesso prima dell'acquisto, puoi contattarci: ti forniremo tutte le informazioni necessarie.",
     caption: "NFC e connessione internet",
     image:
       "https://media.base44.com/images/public/6afbe902735418e3d0251319/7a7497797_generated_image.png",
@@ -46,7 +46,7 @@ const FAQ_ITEMS = [
   },
   {
     title: "A chi appartengono i dati? Posso esportarli e riutilizzare le schede?",
-    body: "I dati registrati nel gestionale web ALLEVANDO appartengono all'allevatore e sono esportabili per consentire il backup o il trasferimento delle informazioni. Sarà possibile esportare i dati dell'allevamento in formato PDF.\n\n[DA COMPLETARE: eventuali altri formati di esportazione].\n\nLe Smart Card sono riutilizzabili e possono essere riassegnate a una nuova coppia quando necessario. Se una scheda viene smarrita o danneggiata, contattaci: possiamo aiutarti anche a distanza nella riprogrammazione o nella gestione della riparazione fisica.",
+    body: "I dati registrati nel gestionale web ALLEVANDO appartengono all'allevatore. È prevista la possibilità di esportare i dati dell'allevamento in formato PDF.\n\nLe Smart Card sono riutilizzabili e possono essere riassegnate a una nuova coppia quando necessario, archiviando la precedente.",
     caption: "Dati nel gestionale ALLEVANDO",
     image:
       "https://media.base44.com/images/public/6afbe902735418e3d0251319/4b8de3e3a_generated_image.png",
