@@ -38,7 +38,7 @@ const FAQ_ITEMS = [
   },
   {
     title: "A chi appartengono i dati? Posso esportarli?",
-    body: "Le informazioni vengono registrate nel gestionale web ALLEVANDO e raccolte nella Dashboard. Proprietà dei dati, modalità di esportazione e procedure di backup: [DA COMPLETARE].",
+    body: "body: "Le informazioni vengono registrate nel gestionale web ALLEVANDO e raccolte nella Dashboard. Sarà possibile esportare i dati dell'allevamento in formato PDF. Le modalità e le funzionalità di backup sono [DA COMPLETARE].",",
     caption: "Dati nel gestionale ALLEVANDO",
     image:
       "https://media.base44.com/images/public/6afbe902735418e3d0251319/4b8de3e3a_generated_image.png",
