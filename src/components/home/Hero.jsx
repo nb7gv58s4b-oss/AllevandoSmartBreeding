@@ -11,9 +11,10 @@ const HERO_IMAGE =
 const DEFAULT_CONTENT = {
   brand_name: "ALLEVANDO Smart Breeding",
   brand_slogan: "Smart Breeding™ · Ornitologia",
-  home_title: "L'allevamento evolve. Anche il tuo metodo.",
+  home_title:
+    "La Smart Card NFC per gestire coppie e covate con ALLEVANDO.",
   home_description:
-    "Scopri ALLEVANDO Smart Breeding: la tecnologia incontra la passione per l'ornitologia.",
+    "Collega ogni coppia al gestionale web ALLEVANDO con una Smart Card NFC. Consulta e aggiorna le informazioni di coppie, covate e pulli direttamente dal tuo smartphone.",
 };
 
 export default function Hero() {
@@ -89,7 +90,7 @@ export default function Hero() {
                   to="/prodotti"
                   className="inline-flex items-center gap-2.5 rounded-full border border-ivory/55 px-6 py-3.5 text-[12px] font-medium uppercase tracking-[0.14em] text-ivory transition hover:border-ivory hover:bg-ivory/10"
                 >
-                  Scopri Smart Breeding
+                  Vedi i kit
                   <ArrowRight className="h-4 w-4" strokeWidth={1.6} />
                 </Link>
 
@@ -97,7 +98,7 @@ export default function Hero() {
                   to="/come-funziona"
                   className="inline-flex items-center gap-2 rounded-full px-2 py-3.5 text-[12px] font-medium uppercase tracking-[0.14em] text-ivory/70 underline-offset-4 transition hover:text-ivory hover:underline"
                 >
-                  Come funziona
+                  Guarda come funziona
                 </Link>
               </div>
             </div>
@@ -122,7 +123,7 @@ export default function Hero() {
             </div>
 
             <figcaption className="mt-3 flex items-center justify-between text-[11px] uppercase tracking-[0.16em] text-ivory/45">
-              <span>Smart Card NFC + gestione digitale</span>
+              <span>Smart Card NFC + gestionale web ALLEVANDO</span>
               <span>01 / 04</span>
             </figcaption>
           </figure>
