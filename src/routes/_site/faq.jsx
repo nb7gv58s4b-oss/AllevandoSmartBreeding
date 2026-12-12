@@ -46,7 +46,7 @@ const FAQ_ITEMS = [
   },
   {
     title: "Cosa succede se perdo o danneggio una Smart Card? Posso riutilizzarla?",
-    body: "La Smart Card è riutilizzabile e può essere riassegnata a una nuova coppia quando necessario. Procedura in caso di smarrimento o danneggiamento e modalità di recupero o sostituzione: [DA COMPLETARE].",
+    body: "La Smart Card è riutilizzabile e può essere riassegnata a una nuova coppia quando necessario. Nel caso una scheda non funzioni più possiamo aiutarvi, anche a distanza, a riprogrammarla o ripararla fisicamente. .",
     caption: "Smart Card riutilizzabile",
     image:
       "https://media.base44.com/images/public/6afbe902735418e3d0251319/4b8de3e3a_generated_image.png",
