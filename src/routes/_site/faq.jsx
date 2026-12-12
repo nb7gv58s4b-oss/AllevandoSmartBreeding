@@ -6,7 +6,7 @@ import FaqAccordion from "@/components/faq/FaqAccordion";
 const FAQ_ITEMS = [
   {
     title: "Quale kit devo scegliere in base al numero di coppie?",
-    body: "La regola è semplice: una Smart Card per ogni coppia. Se prevedi di ampliare il tuo allevamento, puoi scegliere un kit con qualche scheda di scorta.\n\nStarter – 5 schede: 16,90 €.\nPlus – 10 schede: 33,90 €.\nBreeder – 15 schede: 49,90 €.\nExpert – 25 schede: 79,90 €.\nProfessional – 50 schede: 149,90 €.\nProfessional Plus – 75 schede: 214,90 €.\nMaster – 100 schede: 279,90 €.\n\nPer allevamenti con più di 100 coppie sono disponibili espansioni: +5 schede a 16,90 €, +10 schede a 32,90 € oppure +25 schede a 74,90 €.\n\nPROMO LANCIO 10+5: dal 15 al 31 dicembre 2026 puoi ricevere 15 Smart Card a 30,00 € invece di 49,90 €. È previsto un massimo di un pacchetto promozionale per allevatore. La Dashboard NFC non è inclusa, ma può essere aggiunta a 5,00 €. Le espansioni non sono cumulabili con la promozione nello stesso ordine.\n\nPuoi personalizzare le Smart Card con il logo del tuo allevamento al costo aggiuntivo di 0,50 € per scheda. L'anteprima digitale è inclusa prima della stampa.",
+    body: "Serve una Smart Card per ogni coppia di riproduttori. Se prevedi di allargare l'allevamento, scegli un kit con qualche scheda di scorta: le schede si riutilizzano e si riassegnano a nuove coppie quando serve.\n\nStarter 5 schede: 16,90 €.\nPlus 10 schede: 33,90 €.\nBreeder 15 schede: 49,90 €.\nExpert 25 schede: 79,90 €.\nProfessional 50 schede: 149,90 €.\nProfessional Plus 75 schede: 214,90 €.\nMaster 100 schede: 279,90 €.\n\nSe hai già un kit o il gestionale attivo e ti servono altre schede, puoi aggiungere un'espansione: +5 schede 16,90 €, +10 schede 32,90 €, +25 schede 74,90 €.\n\nDal 15 al 31 dicembre 2026 è attiva la promo lancio 10+5: 15 Smart Card a 30,00 € invece di 49,90 €, massimo un pacchetto per allevatore. La Dashboard NFC non è inclusa nella promo e può essere aggiunta a 5,00 €. Le espansioni non sono cumulabili con la promo nello stesso ordine. La promo è sotto la soglia di spedizione gratuita, quindi la spedizione si aggiunge al totale.\n\nVuoi le schede con il logo del tuo allevamento? La personalizzazione costa 0,50 € a scheda e include l'anteprima digitale prima della stampa.",
     caption: "Kit da 5 a 100 Smart Card",
     image:
       "https://media.base44.com/images/public/6afbe902735418e3d0251319/a0a92aab2_generated_image.png",
@@ -14,7 +14,7 @@ const FAQ_ITEMS = [
   },
   {
     title: "Che cos'è la Dashboard NFC e quando è inclusa?",
-    body: "La Dashboard NFC è una scheda dedicata che permette di accedere alla Dashboard del tuo allevamento, dove puoi consultare le informazioni raccolte nel gestionale web ALLEVANDO.\n\nÈ inclusa in regalo con i kit Breeder, Expert, Professional, Professional Plus e Master. Non è compresa nei kit Starter e Plus, ma può essere aggiunta al prezzo di 5,00 €.\n\nAnche nella promo lancio 10+5 la Dashboard NFC non è inclusa: puoi aggiungerla a 5,00 €.",
+    body: "La Dashboard NFC è una scheda aggiuntiva, diversa da quelle delle singole coppie: avvicinando il telefono si apre la Dashboard del tuo allevamento, con la panoramica delle coppie e delle covate in corso, senza dover cercare la scheda di una gabbia precisa.\n\nÈ inclusa gratuitamente nei kit Breeder, Expert, Professional, Professional Plus e Master. Nei kit Starter e Plus e nella promo lancio 10+5 non è compresa, ma può essere aggiunta a 5,00 €.",
     caption: "Dashboard NFC in regalo dal Breeder",
     image:
       "https://media.base44.com/images/public/6afbe902735418e3d0251319/7a7497797_generated_image.png",
@@ -22,7 +22,7 @@ const FAQ_ITEMS = [
   },
   {
     title: "Quali telefoni sono compatibili con le Smart Card?",
-    body: "Per utilizzare una Smart Card serve uno smartphone dotato di tecnologia NFC, con la funzione attiva.\n\nPer verificarlo, apri le Impostazioni del telefono e cerca la voce NFC. Se disponibile, controlla che sia attivata. La posizione dell'impostazione può cambiare in base al modello e al sistema operativo.\n\nLe cover molto spesse o con parti metalliche possono ostacolare la lettura: se riscontri difficoltà, prova a rimuoverle temporaneamente. Se hai dubbi sulla compatibilità del tuo telefono, scrivici prima di effettuare l'ordine.",
+    body: "Serve uno smartphone con NFC. La maggior parte dei telefoni Android recenti ha l'NFC: per verificarlo apri le Impostazioni e cerca “NFC”, assicurandoti che sia attivo. Gli iPhone recenti leggono le schede NFC senza bisogno di attivare nulla nelle impostazioni.\n\nCover molto spesse o con parti metalliche possono ostacolare la lettura: in quel caso prova ad avvicinare il telefono senza cover. Se hai dubbi sul tuo modello, scrivici prima dell'ordine e lo verifichiamo insieme.",
     caption: "Smartphone con tecnologia NFC",
     image:
       "https://media.base44.com/images/public/6afbe902735418e3d0251319/7a7497797_generated_image.png",
@@ -30,7 +30,7 @@ const FAQ_ITEMS = [
   },
   {
     title: "Serve una connessione a internet? Come si accede al gestionale?",
-    body: "Non devi installare un'app per utilizzare la Smart Card: avvicinando lo smartphone compatibile al chip NFC si apre il collegamento associato alla coppia. Per utilizzare il gestionale web ALLEVANDO è necessaria una connessione a internet.\n\nIl gestionale prevede modalità di accesso dedicate, distinte dalla semplice lettura della Smart Card. Per conoscere la procedura di accesso prima dell'acquisto, puoi contattarci: ti forniremo tutte le informazioni necessarie.",
+    body: "Sì, serve una connessione a internet per aprire e aggiornare la scheda della coppia: la Smart Card contiene l'identificativo della coppia, mentre i dati sono custoditi nel gestionale web ALLEVANDO.\n\nNon devi installare nessuna app. Avvicini il telefono alla Smart Card sulla gabbia e si apre la scheda della coppia nel browser. Scan, apri, scrivi, chiudi: deposizioni, covate e schiuse si scrivono una volta sola, davanti alla gabbia, senza ricopiare nulla la sera.\n\nCon la conferma dell'ordine ricevi le istruzioni per accedere al tuo spazio nel gestionale, dove trovi coppie, genealogia e grado di consanguineità già visibile in fase di formazione della coppia. L'accesso è incluso nel kit, senza scadenza e senza canone annuale.",
     caption: "NFC e connessione internet",
     image:
       "https://media.base44.com/images/public/6afbe902735418e3d0251319/7a7497797_generated_image.png",
@@ -38,7 +38,7 @@ const FAQ_ITEMS = [
   },
   {
     title: "Le Smart Card sono disponibili? Come posso ordinarle?",
-    body: "Sì, le Smart Card ALLEVANDO sono già disponibili e ordinabili: non devi iscriverti a una lista d'attesa.\n\nPer inviare una richiesta d'ordine, scegli il kit o i prodotti desiderati sul sito e completa l'invio della richiesta. Riceverai una risposta e la conferma dell'ordine entro 24 ore lavorative.",
+    body: "Sì, le Smart Card sono già disponibili: nessuna lista d'attesa. Scegli il kit sul sito e invia la richiesta d'ordine, indicando eventuali espansioni, Dashboard NFC e personalizzazione con logo.\n\nEntro 24 ore lavorative ricevi la conferma con disponibilità, tempi e totale completo di spedizione. Il pagamento avviene dopo la conferma, con PayPal oppure in contrassegno alla consegna a domicilio.\n\nPer la promo lancio 10+5, le richieste inviate prima del 15 dicembre 2026 valgono come prenotazione; dal 15 al 31 dicembre la promo è ordinabile direttamente, massimo un pacchetto per allevatore.",
     caption: "Smart Card disponibili e ordinabili",
     image:
       "https://media.base44.com/images/public/6afbe902735418e3d0251319/a0a92aab2_generated_image.png",
@@ -46,7 +46,7 @@ const FAQ_ITEMS = [
   },
   {
     title: "A chi appartengono i dati? Posso esportarli e riutilizzare le schede?",
-    body: "I dati registrati nel gestionale web ALLEVANDO appartengono all'allevatore. È prevista la possibilità di esportare i dati dell'allevamento in formato PDF.\n\nLe Smart Card sono riutilizzabili e possono essere riassegnate a una nuova coppia quando necessario, archiviando la precedente.",
+    body: "I dati sono tuoi. Restano nel tuo spazio nel gestionale e puoi consultarli quando vuoi. È prevista anche la possibilità di esportarli in PDF per conservarne una copia o condividerli.\n\nLe Smart Card si riutilizzano: quando una coppia viene sciolta, la scheda si riassegna a una nuova coppia e la scheda precedente viene archiviata, senza perdere la storia dell'allevamento.\n\nSe perdi o danneggi una scheda, i dati della coppia restano nel gestionale. Contattaci per ricevere assistenza sulla sostituzione della Smart Card.",
     caption: "Dati nel gestionale ALLEVANDO",
     image:
       "https://media.base44.com/images/public/6afbe902735418e3d0251319/4b8de3e3a_generated_image.png",
@@ -54,7 +54,7 @@ const FAQ_ITEMS = [
   },
   {
     title: "Pagamenti, spedizioni e abbonamento: come funziona?",
-    body: "Per la spedizione puoi scegliere locker o punto di ritiro al costo di 4,90 €, oppure la consegna a domicilio a 6,90 €. La spedizione è gratuita per ordini da 49,90 € in su.\n\nPuoi pagare con PayPal oppure con contrassegno, disponibile esclusivamente per la consegna a domicilio. Il contrassegno prevede un supplemento di 4,90 €, dovuto anche quando la spedizione è gratuita. Non è disponibile per locker o punti di ritiro.\n\nNon è previsto alcun abbonamento: l'accesso al gestionale web ALLEVANDO è incluso nel kit, senza scadenza e senza canone annuale.",
+    body: "Puoi pagare con PayPal, valido sia per il ritiro in locker o punto di ritiro sia per la consegna a domicilio. In alternativa puoi pagare in contrassegno, disponibile solo con consegna a domicilio, con un supplemento di 4,90 € dovuto anche quando la spedizione è gratuita.\n\nSpedizioni: ritiro in locker o punto 4,90 €, consegna a domicilio 6,90 €, spedizione gratuita per ordini da 49,90 € in su.\n\nNessun abbonamento, mai. L'accesso al gestionale web ALLEVANDO è incluso nel kit, senza scadenza e senza canone annuale: paghi le schede una volta sola e i dati restano tuoi.",
     caption: "Pagamenti e spedizioni",
     image:
       "https://media.base44.com/images/public/6afbe902735418e3d0251319/a8629f467_generated_image.png",
