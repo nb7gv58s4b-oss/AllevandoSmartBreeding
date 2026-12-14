@@ -2,6 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 
 export default function CtaSection() {
+  const promoSlug = "PROMO LANCIO 10+5 — 15 Smart Card NFC";
+
   return (
     <section className="bg-forest text-ivory">
       <div className="wrap grid items-center gap-10 py-16 lg:grid-cols-[1.2fr_0.8fr] lg:py-20">
@@ -21,7 +23,8 @@ export default function CtaSection() {
 
         <div className="flex flex-col gap-3 sm:flex-row lg:justify-end">
           <Link
-            to="/prodotti/PROMO LANCIO 10+5 — 15 Smart Card NFC"
+            to="/prodotti/$slug"
+            params={{ slug: promoSlug }}
             className="inline-flex items-center justify-center gap-2.5 rounded-full bg-ivory px-6 py-3.5 text-[12px] font-medium uppercase tracking-[0.14em] text-deep transition hover:bg-white"
           >
             Scopri la promozione
