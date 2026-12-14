@@ -8,7 +8,7 @@ const FAQ_ITEMS = [
 
 Dal Kit Breeder in su la Dashboard NFC è in regalo. La scheda singola costa 3,50 €. La scheda principale misura circa 12 × 8,5 cm; la Smart Card Mini misura 8 × 6 cm, è disponibile solo su ordinazione e costa come il kit corrispondente, da 16,90 €.
 
-Se hai già un kit ALLEVANDO, con l'accesso al gestionale incluso, puoi aggiungere un'espansione +5 a 16,90 €, +10 a 32,90 € o +15 a 47,90 €, anche nello stesso ordine del kit; le espansioni non sono cumulabili con la promo lancio 10+5 nello stesso ordine.
+Se hai già un kit ALLEVANDO, con l'accesso al gestionale incluso, puoi aggiungere un'espansione +5, +10 o +15. Le espansioni non sono cumulabili con la promo lancio 10+5 nello stesso ordine.
 
 Dal 15 al 31 dicembre 2026 è attiva la promo lancio 10+5: 15 schede a 30,00 € invece di 49,90 €, massimo un pacchetto per allevatore, Dashboard non inclusa ma aggiungibile a 5,00 €, spedizione a pagamento perché l'importo è sotto la soglia di spedizione gratuita di 49,90 €.
 
