@@ -6,7 +6,7 @@ import FaqAccordion from "@/components/faq/FaqAccordion";
 const FAQ_ITEMS = [
   {
     title: "Quale kit devo scegliere in base al numero di coppie?",
-    body: "Serve una Smart Card per ogni coppia di riproduttori. Se prevedi di allargare l'allevamento, scegli un kit con qualche scheda di scorta: le schede si riutilizzano e si riassegnano a nuove coppie quando serve.\n\nStarter 5 schede: 16,90 €.\nPlus 10 schede: 33,90 €.\nBreeder 15 schede: 49,90 €.\nExpert 25 schede: 79,90 €.\nProfessional 50 schede: 149,90 €.\nProfessional Plus 75 schede: 214,90 €.\nMaster 100 schede: 279,90 €.\n\nSe hai già un kit ALLEVANDO, con l'accesso al gestionale incluso, puoi aggiungere un'espansione da +5, +10 o +15 Smart Card.\n\nDal 15 al 31 dicembre 2026 è attiva la promo lancio 10+5: 15 Smart Card a 30,00 € invece di 49,90 €, massimo un pacchetto per allevatore. La Dashboard NFC non è inclusa nella promo e può essere aggiunta a 5,00 €. Le espansioni non sono cumulabili con la promo nello stesso ordine. La promo è sotto la soglia di spedizione gratuita, quindi la spedizione si aggiunge al totale.\n\nVuoi le schede con il logo del tuo allevamento? La personalizzazione ha un costo di 9,90 € a kit e include l'anteprima digitale prima della stampa.",
+    body: "Serve una Smart Card per ogni coppia di riproduttori. Se prevedi di allargare l'allevamento, scegli un kit con qualche scheda di scorta: le schede si riutilizzano e si riassegnano a nuove coppie quando serve.\n\nStarter 5 schede: 16,90 €.\nPlus 10 schede: 33,90 €.\nBreeder 15 schede: 49,90 €.\nExpert 25 schede: 79,90 €.\nProfessional 50 schede: 149,90 €.\nProfessional Plus 75 schede: 214,90 €.\nMaster 100 schede: 279,90 €.\n\nSe hai già un kit ALLEVANDO, con l'accesso al gestionale incluso, puoi aggiungere un'espansione da +5, +10 o +15 Smart Card.\n\nVuoi le schede con il logo del tuo allevamento? La personalizzazione ha un costo di 9,90 € a kit e include l'anteprima digitale prima della stampa.",
     caption: "Kit da 5 a 100 Smart Card",
     image:
       "https://media.base44.com/images/public/6afbe902735418e3d0251319/a0a92aab2_generated_image.png",
@@ -14,7 +14,7 @@ const FAQ_ITEMS = [
   },
   {
     title: "Che cos'è la Dashboard NFC e quando è inclusa?",
-    body: "La Dashboard NFC è una scheda aggiuntiva, diversa da quelle delle singole coppie: avvicinando il telefono si apre la Dashboard del tuo allevamento, con la panoramica delle coppie e delle covate in corso, senza dover cercare la scheda di una gabbia precisa.\n\nÈ inclusa gratuitamente nei kit Breeder, Expert, Professional, Professional Plus e Master. Nei kit Starter e Plus e nella promo lancio 10+5 non è compresa, ma può essere aggiunta a 5,00 €.",
+    body: "La Dashboard NFC è una scheda aggiuntiva, diversa da quelle delle singole coppie: avvicinando il telefono si apre la Dashboard del tuo allevamento, con la panoramica delle coppie e delle covate in corso, senza dover cercare la scheda di una gabbia precisa.\n\nÈ inclusa gratuitamente nei kit Breeder, Expert, Professional, Professional Plus e Master. Nei kit Starter e Plus non è compresa, ma può essere aggiunta a 5,00 €.",
     caption: "Dashboard NFC in regalo dal Breeder",
     image:
       "https://media.base44.com/images/public/6afbe902735418e3d0251319/7a7497797_generated_image.png",
@@ -38,7 +38,7 @@ const FAQ_ITEMS = [
   },
   {
     title: "Le Smart Card sono disponibili? Come posso ordinarle?",
-    body: "Sì, le Smart Card sono già disponibili: nessuna lista d'attesa. Scegli il kit sul sito e invia la richiesta d'ordine, indicando eventuali espansioni, Dashboard NFC e personalizzazione con logo.\n\nEntro 24 ore lavorative ricevi la conferma con disponibilità, tempi e totale completo di spedizione. Il pagamento avviene dopo la conferma, con PayPal oppure in contrassegno alla consegna a domicilio.\n\nPer la promo lancio 10+5, le richieste inviate prima del 15 dicembre 2026 valgono come prenotazione; dal 15 al 31 dicembre la promo è ordinabile direttamente, massimo un pacchetto per allevatore.",
+    body: "Sì, le Smart Card sono già disponibili: nessuna lista d'attesa. Scegli il kit sul sito e invia la richiesta d'ordine, indicando eventuali espansioni, Dashboard NFC e personalizzazione con logo.\n\nEntro 24 ore lavorative ricevi la conferma con disponibilità, tempi e totale completo di spedizione. Il pagamento avviene dopo la conferma, con PayPal oppure in contrassegno alla consegna a domicilio.",
     caption: "Smart Card disponibili e ordinabili",
     image:
       "https://media.base44.com/images/public/6afbe902735418e3d0251319/a0a92aab2_generated_image.png",
@@ -46,7 +46,7 @@ const FAQ_ITEMS = [
   },
   {
     title: "A chi appartengono i dati? Posso esportarli e riutilizzare le schede?",
-    body: "I dati sono tuoi. Restano nel tuo spazio nel gestionale e puoi consultarli quando vuoi. È prevista anche la possibilità di esportarli in PDF per conservarne una copia o condividerli.\n\nLe Smart Card si riutilizzano: quando una coppia viene sciolta, la scheda si riassegna a una nuova coppia e la scheda precedente viene archiviata, senza perdere la storia dell'allevamento.\n\nSe perdi o danneggi una scheda, i dati della coppia restano nel gestionale. Contattaci per ricevere assistenza sulla sostituzione della Smart Card.",
+    body: "I dati sono tuoi. Restano nel tuo spazio nel gestionale e puoi consultarli quando vuoi. È prevista anche la possibilità di esportarli in PDF per conservarne una copia o condividerla.\n\nLe Smart Card si riutilizzano: quando una coppia viene sciolta, la scheda si riassegna a una nuova coppia e la scheda precedente viene archiviata, senza perdere la storia dell'allevamento.\n\nSe perdi o danneggi una scheda, i dati della coppia restano nel gestionale. Contattaci per ricevere assistenza sulla sostituzione della Smart Card.",
     caption: "Dati nel gestionale ALLEVANDO",
     image:
       "https://media.base44.com/images/public/6afbe902735418e3d0251319/4b8de3e3a_generated_image.png",
