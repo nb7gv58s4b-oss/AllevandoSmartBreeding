@@ -56,12 +56,12 @@ export function getSiteMessages(locale) {
 }
 
 export function getLocaleFromPath(pathname) {
-  const match = pathname.match(/^\\/(en|es|fr|de|pt)(?:\\/|$)/);
+  const match = pathname.match(/^\/(en|es|fr|de|pt)(?:\/|$)/);
   return match ? match[1] : "it";
 }
 
 export function localizePath(pathname, locale) {
   const cleanPath = pathname.startsWith("/") ? pathname : `/${pathname}`;
-  const withoutLocale = cleanPath.replace(/^\\/(en|es|fr|de|pt)(?=\\/|$)/, "") || "/";
+  const withoutLocale = cleanPath.replace(/^\/(en|es|fr|de|pt)(?=\/|$)/, "") || "/";
   return locale === "it" ? withoutLocale : `/${locale}${withoutLocale === "/" ? "" : withoutLocale}`;
 }
