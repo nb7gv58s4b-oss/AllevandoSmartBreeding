@@ -8,9 +8,6 @@ const META = {
  de: ["ALLEVANDO Smart Breeding™ | Intelligente Zuchtkarten", "NFC-Smart-Cards und digitale Zuchtverwaltung für Vogelzüchter."],
  pt: ["ALLEVANDO Smart Breeding™ | Fichas inteligentes de criação", "Smart Cards NFC e gestão digital concebidas para criadores de aves."],
 };
-const PATHS = ["/", "/prodotti", "/come-funziona", "/tecnologia", "/chi-siamo", "/contatti", "/faq", "/privacy", "/cookie-policy"];
-const localPath = (path, locale) => `/${locale}${path === "/" ? "" : path}`;
-
 export const Route = createFileRoute("/_site/$locale")({
   beforeLoad: ({ params }) => {
     if (!SITE_LOCALES.includes(params.locale) || params.locale === "it") throw redirect({ to: "/" });
