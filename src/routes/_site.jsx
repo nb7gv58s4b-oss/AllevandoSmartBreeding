@@ -5,6 +5,9 @@ import { CartProvider } from "@/components/cart/CartContext";
 import { SiteContentProvider } from "@/components/site/SiteContentContext";
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
+import LocaleSiteHeader from "@/components/site/LocaleSiteHeader";
+import LocaleSiteFooter from "@/components/site/LocaleSiteFooter";
+import { getLocaleFromPath } from "@/lib/i18n/siteTranslations";
 import promoImage from "@/assets/products/promo-allevando-2027.png";
 
 const staticContent = {};
@@ -26,6 +29,7 @@ function readConsent() {
 
 function SiteLayout() {
   const location = useLocation();
+  const isLocalized = getLocaleFromPath(location.pathname) !== "it";
   const [showPromo, setShowPromo] = useState(false);
   const [consent, setConsent] = useState(readConsent);
   const [showPreferences, setShowPreferences] = useState(false);
@@ -126,13 +130,13 @@ function SiteLayout() {
     <SiteContentProvider value={staticContent}>
       <CartProvider>
         <div className="flex min-h-screen flex-col bg-background">
-          <SiteHeader />
+          {isLocalized ? <LocaleSiteHeader /> : <SiteHeader />}
 
           <main className="flex-1">
             <Outlet />
           </main>
 
-          <SiteFooter />
+          {isLocalized ? <LocaleSiteFooter /> : <SiteFooter />}
         </div>
 
         {showPromo && (
