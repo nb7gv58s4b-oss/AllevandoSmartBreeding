@@ -1,0 +1,24 @@
+import { useEffect, useState } from "react";
+import { createFileRoute, useParams } from "@tanstack/react-router";
+import { supabase } from "@/lib/supabase";
+import { useCart } from "@/components/cart/CartContext";
+import { formatPrice } from "@/lib/productMeta";
+import { Image } from "@/components/ui/image";
+import { localizePath } from "@/lib/i18n/siteTranslations";
+
+export const Route = createFileRoute("/_site/$locale/prodotti/$slug")({ component: LocalizedProductDetail });
+const COPY={
+ en:{back:"Back to kits",loading:"Loading product…",missing:"Product not found or no longer available.",add:"Add to selection",added:"Added to your selection.",features:"Features",description:"Description"},
+ es:{back:"Volver a los kits",loading:"Cargando producto…",missing:"Producto no encontrado o ya no disponible.",add:"Añadir a la selección",added:"Añadido a tu selección.",features:"Características",description:"Descripción"},
+ fr:{back:"Retour aux kits",loading:"Chargement du produit…",missing:"Produit introuvable ou indisponible.",add:"Ajouter à la sélection",added:"Ajouté à votre sélection.",features:"Caractéristiques",description:"Description"},
+ de:{back:"Zurück zu den Paketen",loading:"Produkt wird geladen…",missing:"Produkt nicht gefunden oder nicht mehr verfügbar.",add:"Zur Auswahl hinzufügen",added:"Zur Auswahl hinzugefügt.",features:"Merkmale",description:"Beschreibung"},
+ pt:{back:"Voltar aos kits",loading:"A carregar produto…",missing:"Produto não encontrado ou já não está disponível.",add:"Adicionar à seleção",added:"Adicionado à sua seleção.",features:"Características",description:"Descrição"},
+};
+function LocalizedProductDetail(){
+ const {locale,slug}=useParams({from:"/_site/$locale/prodotti/$slug"}); const c=COPY[locale]; const {addItem}=useCart();
+ const [product,setProduct]=useState(null);const [loading,setLoading]=useState(true);const [added,setAdded]=useState(false);
+ useEffect(()=>{let cancelled=false;async function load(){try{const {data,error}=await supabase.from("products").select("*").eq("slug",slug).eq("active",true).maybeSingle();if(error)throw error;if(!cancelled)setProduct(data);}catch(e){console.error("Product load failed",e);}finally{if(!cancelled)setLoading(false);}}load();return()=>{cancelled=true;};},[slug]);
+ if(loading)return <div className="wrap py-24 text-center text-sm">{c.loading}</div>;
+ if(!product)return <div className="wrap py-24 text-center"><p>{c.missing}</p><a className="mt-6 inline-block text-sm text-forest underline" href={localizePath("/prodotti",locale)}>{c.back}</a></div>;
+ return <section className="wrap py-16"><a href={localizePath("/prodotti",locale)} className="text-xs font-semibold uppercase tracking-wider text-forest">← {c.back}</a><div className="mt-8 grid gap-12 lg:grid-cols-2"><div className="overflow-hidden rounded-2xl bg-ivory">{product.image_url?<Image src={product.image_url} alt={product.name} className="aspect-square w-full object-cover"/>:null}</div><div><h1 className="font-heading text-4xl text-deep sm:text-5xl">{product.name}</h1><p className="mt-5 text-lg font-medium text-deep">{formatPrice(product.price)}</p><p className="mt-6 whitespace-pre-line text-sm leading-7 text-muted-foreground">{product.description||product.short_description}</p><button type="button" onClick={()=>{addItem(product,1);setAdded(true);}} className="mt-8 rounded-full bg-forest px-7 py-3 text-xs font-semibold uppercase tracking-wider text-ivory">{c.add}</button>{added&&<p className="mt-3 text-sm text-forest">{c.added}</p>}{Array.isArray(product.features)&&product.features.length>0&&<div className="mt-10"><h2 className="font-heading text-2xl text-deep">{c.features}</h2><ul className="mt-4 list-disc space-y-2 pl-5 text-sm text-muted-foreground">{product.features.map((feature,index)=><li key={index}>{feature}</li>)}</ul></div>}</div></div></section>;
+}
