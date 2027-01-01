@@ -41,6 +41,10 @@ function SiteLayout() {
   );
 
   useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
+
+  useEffect(() => {
     const alreadyClosed = localStorage.getItem("allevando-promo-natale-closed");
 
     if (!alreadyClosed) {
