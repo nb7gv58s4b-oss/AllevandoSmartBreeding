@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useLocation } from "@tanstack/react-router";
+import { useLocation } from "@tanstack/react-router";
 import { Menu, ShoppingBag, X } from "lucide-react";
 import Logo from "@/components/site/Logo";
 import { useCart } from "@/components/cart/CartContext";
