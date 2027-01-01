@@ -1,9 +1,9 @@
 import { createFileRoute, useParams } from "@tanstack/react-router";
 import FaqAccordion from "@/components/faq/FaqAccordion";
 import FAQ from "@/lib/i18n/faqTranslations";
-import { localizePath } from "@/lib/i18n/siteTranslations";
+import { localizePath, getAlternateLinks } from "@/lib/i18n/siteTranslations";
 
-export const Route=createFileRoute("/_site/$locale/faq")({component:LocalizedFaqPage});
+export const Route=createFileRoute("/_site/$locale/faq")({head:()=>({meta:[{title:"ALLEVANDO Smart Breeding™ | FAQ"},{name:"description",content:"Answers about NFC Smart Cards, kits, the management system, orders, payments and shipping."}],links:getAlternateLinks("/faq")}),component:LocalizedFaqPage});
 const IMAGES=[
  "https://media.base44.com/images/public/6afbe902735418e3d0251319/a0a92aab2_generated_image.png",
  "https://media.base44.com/images/public/6afbe902735418e3d0251319/7a7497797_generated_image.png",
