@@ -5,7 +5,7 @@ import { CartProvider } from "@/components/cart/CartContext";
 import { SiteContentProvider } from "@/components/site/SiteContentContext";
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
-import promoImage from "@/assets/products/22DBC8A7-278B-4106-B1E7-D0A412747D86.png";
+import promoImage from "@/assets/products/promo-allevando-2027.png";
 
 const staticContent = {};
 const GA_ID = "G-PTMZNQKHCL";
