@@ -1,8 +1,9 @@
 import { createFileRoute, useParams } from "@tanstack/react-router";
 import { localizePath } from "@/lib/i18n/siteTranslations";
-import { getSiteMessages } from "@/lib/i18n/siteTranslations";
+import { getSiteMessages, getAlternateLinks } from "@/lib/i18n/siteTranslations";
 
 export const Route = createFileRoute("/_site/$locale/")({
+  head: ({ params }) => ({ meta: [{ title: "ALLEVANDO Smart Breeding™ | " + ({en:"Smart breeding records connected",es:"Registros de cría conectados",fr:"Données d’élevage connectées",de:"Digital vernetzte Zuchtdaten",pt:"Registos de criação ligados"}[params.locale] || "Smart breeding") }, { name: "description", content: ({en:"NFC Smart Cards and digital breeding management designed for bird breeders.",es:"Smart Cards NFC y gestión digital para criadores de aves.",fr:"Smart Cards NFC et gestion numérique pour les éleveurs d’oiseaux.",de:"NFC-Smart-Cards und digitale Zuchtverwaltung für Vogelzüchter.",pt:"Smart Cards NFC e gestão digital para criadores de aves."}[params.locale]) }], links: getAlternateLinks("/") }),
   component: LocalizedHomePage,
 });
 
