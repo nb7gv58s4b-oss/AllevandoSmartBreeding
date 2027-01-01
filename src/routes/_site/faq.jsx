@@ -1,3 +1,4 @@
+import { getAlternateLinks } from "@/lib/i18n/siteTranslations";
 
 import { createFileRoute, Link } from "@tanstack/react-router";
 import PageHeader from "@/components/site/PageHeader";
@@ -64,6 +65,7 @@ const FAQ_ITEMS = [
 
 export const Route = createFileRoute("/_site/faq")({
   head: () => ({
+    links: getAlternateLinks("/faq"),
     meta: [
       { title: "Domande frequenti | ALLEVANDO Smart Breeding™" },
       {
