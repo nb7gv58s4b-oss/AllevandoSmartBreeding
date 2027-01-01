@@ -1,3 +1,4 @@
+import { getAlternateLinks } from "@/lib/i18n/siteTranslations";
 
 import { createFileRoute } from "@tanstack/react-router";
 import Hero from "@/components/home/Hero";
@@ -26,6 +27,7 @@ const SCHEMA = {
 
 export const Route = createFileRoute("/_site/")({
   head: () => ({
+    links: getAlternateLinks("/"),
     meta: [
       { title: "ALLEVANDO Smart Breeding™ | Gestionale digitale per allevatori" },
       {
