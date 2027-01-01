@@ -17,14 +17,8 @@ export const Route = createFileRoute("/_site/$locale")({
   },
   head: ({ params }) => {
     const [title, description] = META[params.locale] || META.en;
-    const origin = "https://www.allevandosmartbreeding.it";
-    const path = typeof window === "undefined" ? "/" : window.location.pathname.replace(/^\/(en|es|fr|de|pt)/, "") || "/";
-    const links = [
-      { rel: "canonical", href: origin + localPath(path, params.locale) },
-      ...SITE_LOCALES.map((lang) => ({ rel: "alternate", hrefLang: lang, href: origin + (lang === "it" ? path : localPath(path, lang)) })),
-      { rel: "alternate", hrefLang: "x-default", href: origin + path },
-    ];
-    return { meta: [{ title }, { name: "description", content: description }, { property: "og:locale", content: ({en:"en_US",es:"es_ES",fr:"fr_FR",de:"de_DE",pt:"pt_PT"})[params.locale] }], links };
+    const ogLocale = { en: "en_US", es: "es_ES", fr: "fr_FR", de: "de_DE", pt: "pt_PT" }[params.locale];
+    return { meta: [{ title }, { name: "description", content: description }, { property: "og:locale", content: ogLocale }] };
   },
   component: () => <Outlet />,
 });
