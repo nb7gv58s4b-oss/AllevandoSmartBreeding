@@ -1,7 +1,7 @@
 import { createFileRoute, useParams } from "@tanstack/react-router";
-import { localizePath, getAlternateLinks } from "@/lib/i18n/siteTranslations";
+import { localizePath, getAlternateLinks, getLocalizedSeo } from "@/lib/i18n/siteTranslations";
 
-export const Route = createFileRoute("/_site/$locale/$page")({ head: ({ params }) => ({ meta: [{ title: "ALLEVANDO Smart Breeding™ | " + String(params.page).replaceAll("-", " ") }, { name: "description", content: "Information about ALLEVANDO Smart Breeding and NFC breeding cards for ornithological breeders." }], links: getAlternateLinks("/" + params.page) }), component: LocalizedContentPage });
+export const Route = createFileRoute("/_site/$locale/$page")({ head: ({ params }) => { const key = params.page === "come-funziona" ? "how" : params.page === "tecnologia" ? "technology" : "about"; const [title, description] = getLocalizedSeo(params.locale, key); return { meta: [{ title }, { name: "description", content: description }], links: getAlternateLinks("/" + params.page) }; }, component: LocalizedContentPage });
 
 const CONTENT = {
  en: {
