@@ -1,3 +1,4 @@
+import { getAlternateLinks } from "@/lib/i18n/siteTranslations";
 
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -30,6 +31,7 @@ const EMPTY_FORM = {
 
 export const Route = createFileRoute("/_site/contatti")({
   head: () => ({
+    links: getAlternateLinks("/contatti"),
     meta: [
       { title: "Contatti | ALLEVANDO Smart Breeding™" },
       {
