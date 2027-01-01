@@ -14,23 +14,6 @@ export default function Hero() {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(90%_120%_at_22%_35%,rgba(24,92,69,0.75)_0%,rgba(13,61,45,0.25)_42%,rgba(13,61,45,0)_72%)]"
       />
 
-      <div className="relative border-b border-ivory/15 bg-forest/70">
-        <div className="wrap flex flex-col items-center justify-between gap-3 py-4 text-center sm:flex-row sm:text-left">
-          <p className="text-[12px] leading-relaxed text-ivory/90">
-            <strong>Promo lancio 10+5:</strong> 15 Smart Card a 30,00 € invece
-            di 49,90 €, dal 15 al 31 dicembre 2026. Massimo un pacchetto per
-            allevatore.
-          </p>
-          <Link
-            to="/contatti"
-            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-ivory px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.13em] text-deep transition hover:bg-white"
-          >
-            Prenota la promo
-            <ArrowRight className="h-4 w-4" strokeWidth={1.6} />
-          </Link>
-        </div>
-      </div>
-
       <div className="wrap relative">
         <div className="grid items-center gap-10 py-14 lg:grid-cols-[1fr_45%] lg:gap-14 lg:py-20">
           <div className="flex min-w-0 flex-col justify-center">
