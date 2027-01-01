@@ -1,3 +1,4 @@
+import { getAlternateLinks } from "@/lib/i18n/siteTranslations";
 
 import { createFileRoute, Link } from "@tanstack/react-router";
 import PageHeader from "@/components/site/PageHeader";
@@ -6,6 +7,7 @@ const EMAIL = "info@allevandosmartbreeding.it";
 
 export const Route = createFileRoute("/_site/privacy")({
   head: () => ({
+    links: getAlternateLinks("/privacy"),
     meta: [
       { title: "Privacy Policy | ALLEVANDO Smart Breeding™" },
       {
