@@ -53,7 +53,7 @@ export default function FaqAccordion({ items, defaultOpen = 0 }) {
                     
                   </div>
                   <div className="flex min-w-[240px] flex-[343_1_0] flex-col justify-end gap-5 pb-1">
-                    <p className="text-[15px] leading-[1.6] text-muted-foreground">{item.body}</p>
+                    <p className="whitespace-pre-line text-[15px] leading-[1.6] text-muted-foreground">{item.body}</p>
                     <p className="text-[13px] italic leading-[1.4] text-deep/50">{item.caption}</p>
                   </div>
                 </div>
