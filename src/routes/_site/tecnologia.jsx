@@ -1,3 +1,4 @@
+import { getAlternateLinks } from "@/lib/i18n/siteTranslations";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Layers, Radio, Smartphone, Table2 } from "lucide-react";
 import { Image } from "@/components/ui/image";
@@ -23,6 +24,7 @@ const PILLARS = [
 
 export const Route = createFileRoute("/_site/tecnologia")({
   head: () => ({
+    links: getAlternateLinks("/tecnologia"),
     meta: [
     { title: "Tecnologia Smart Breeding | Digitalizzazione dell'allevamento ornitologico" },
     {
