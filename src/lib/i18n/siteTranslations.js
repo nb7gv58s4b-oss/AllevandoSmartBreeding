@@ -65,3 +65,20 @@ export function localizePath(pathname, locale) {
   const withoutLocale = cleanPath.replace(/^\/(en|es|fr|de|pt)(?=\/|$)/, "") || "/";
   return locale === "it" ? withoutLocale : `/${locale}${withoutLocale === "/" ? "" : withoutLocale}`;
 }
+
+export function getAlternateLinks(pathname) {
+  const cleanPath = pathname.startsWith("/") ? pathname : `/${pathname}`;
+  return [
+    { rel: "canonical", href: `https://www.allevandosmartbreeding.it${cleanPath}` },
+    ...SITE_LOCALES.map((locale) => ({
+      rel: "alternate",
+      hrefLang: locale,
+      href: `https://www.allevandosmartbreeding.it${localizePath(cleanPath, locale)}`,
+    })),
+    {
+      rel: "alternate",
+      hrefLang: "x-default",
+      href: `https://www.allevandosmartbreeding.it${cleanPath}`,
+    },
+  ];
+}
