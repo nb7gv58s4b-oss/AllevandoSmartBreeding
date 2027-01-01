@@ -1,3 +1,4 @@
+import { getAlternateLinks } from "@/lib/i18n/siteTranslations";
 
 import { createFileRoute, Link } from "@tanstack/react-router";
 
@@ -5,6 +6,7 @@ import PageHeader from "@/components/site/PageHeader";
 
 export const Route = createFileRoute("/_site/cookie-policy")({
   head: () => ({
+    links: getAlternateLinks("/cookie-policy"),
     meta: [
       { title: "Cookie Policy | ALLEVANDO Smart Breeding™" },
       {
