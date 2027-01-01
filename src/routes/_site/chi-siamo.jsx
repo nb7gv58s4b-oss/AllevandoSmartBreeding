@@ -1,3 +1,4 @@
+import { getAlternateLinks } from "@/lib/i18n/siteTranslations";
 
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
@@ -21,6 +22,7 @@ const VALUES = [
 
 export const Route = createFileRoute("/_site/chi-siamo")({
   head: () => ({
+    links: getAlternateLinks("/chi-siamo"),
     meta: [
       { title: "Chi siamo | ALLEVANDO Smart Breeding™" },
       {
