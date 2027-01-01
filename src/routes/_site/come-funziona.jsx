@@ -1,3 +1,4 @@
+import { getAlternateLinks } from "@/lib/i18n/siteTranslations";
 
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Info } from "lucide-react";
@@ -41,6 +42,7 @@ const STEPS = [
 
 export const Route = createFileRoute("/_site/come-funziona")({
   head: () => ({
+    links: getAlternateLinks("/come-funziona"),
     meta: [
       {
         title: "Come funziona Smart Breeding | Gestionale web per allevatori"
