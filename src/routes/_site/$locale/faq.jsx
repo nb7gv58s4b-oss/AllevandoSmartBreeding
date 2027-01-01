@@ -1,9 +1,9 @@
 import { createFileRoute, useParams } from "@tanstack/react-router";
 import FaqAccordion from "@/components/faq/FaqAccordion";
 import FAQ from "@/lib/i18n/faqTranslations";
-import { localizePath, getAlternateLinks } from "@/lib/i18n/siteTranslations";
+import { localizePath, getAlternateLinks, getLocalizedSeo } from "@/lib/i18n/siteTranslations";
 
-export const Route=createFileRoute("/_site/$locale/faq")({head:()=>({meta:[{title:"ALLEVANDO Smart Breeding™ | FAQ"},{name:"description",content:"Answers about NFC Smart Cards, kits, the management system, orders, payments and shipping."}],links:getAlternateLinks("/faq")}),component:LocalizedFaqPage});
+export const Route=createFileRoute("/_site/$locale/faq")({head: ({ params }) => { const [title, description] = getLocalizedSeo(params.locale, "faq"); return { meta: [{ title }, { name: "description", content: description }], links: getAlternateLinks("/faq") }; }, component:LocalizedFaqPage});
 function LocalizedFaqPage(){
  const {locale}=useParams({from:"/_site/$locale/faq"});const data=FAQ[locale]||FAQ.en;
  const items=data.items.map(([title,body,caption])=>({title,body,caption}));
