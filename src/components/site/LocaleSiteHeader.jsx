@@ -23,6 +23,14 @@ export default function LocaleSiteHeader() {
   const location = useLocation();
   const locale = getLocaleFromPath(location.pathname);
   const t = getSiteMessages(locale);
+  const labels = {
+    it: { language: "Lingua", open: "Apri menu", close: "Chiudi menu" },
+    en: { language: "Language", open: "Open menu", close: "Close menu" },
+    es: { language: "Idioma", open: "Abrir menú", close: "Cerrar menú" },
+    fr: { language: "Langue", open: "Ouvrir le menu", close: "Fermer le menu" },
+    de: { language: "Sprache", open: "Menü öffnen", close: "Menü schließen" },
+    pt: { language: "Idioma", open: "Abrir menu", close: "Fechar menu" },
+  }[locale] || { language: "Language", open: "Open menu", close: "Close menu" };
   const { count } = useCart();
 
   function changeLanguage(nextLocale) {
@@ -43,7 +51,7 @@ export default function LocaleSiteHeader() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <select aria-label="Language" value={locale} onChange={(event) => changeLanguage(event.target.value)} className="rounded-full border border-deep/15 bg-transparent px-2 py-2 text-xs font-semibold text-deep">
+          <select aria-label={labels.language} value={locale} onChange={(event) => changeLanguage(event.target.value)} className="rounded-full border border-deep/15 bg-transparent px-2 py-2 text-xs font-semibold text-deep">
             {SITE_LOCALES.map((code) => <option key={code} value={code}>{LANGUAGE_NAMES[code]}</option>)}
           </select>
           <a href={localizePath("/carrello", locale)} aria-label={`${t.cart}: ${count}`} className="relative flex h-10 w-10 items-center justify-center rounded-full text-deep hover:bg-forest/10">
@@ -51,7 +59,7 @@ export default function LocaleSiteHeader() {
             {count > 0 && <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-terracotta px-1 text-[10px] font-semibold text-white">{count}</span>}
           </a>
           <a href={localizePath("/prodotti", locale)} className="hidden rounded-full bg-forest px-4 py-3 text-[10px] font-medium uppercase tracking-[0.1em] text-ivory sm:inline-flex">{t.viewKits}</a>
-          <button type="button" onClick={() => setMenuOpen((v) => !v)} aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} className="flex h-10 w-10 items-center justify-center rounded-full text-deep hover:bg-forest/10 lg:hidden">
+          <button type="button" onClick={() => setMenuOpen((v) => !v)} aria-label={menuOpen ? labels.close : labels.open} aria-expanded={menuOpen} className="flex h-10 w-10 items-center justify-center rounded-full text-deep hover:bg-forest/10 lg:hidden">
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
