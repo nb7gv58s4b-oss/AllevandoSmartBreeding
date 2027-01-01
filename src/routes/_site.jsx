@@ -177,7 +177,7 @@ function SiteLayout() {
           <div
             className="fixed inset-x-0 bottom-0 z-[10000] border-t border-gray-200 bg-white p-5 shadow-2xl sm:p-6"
             role="dialog"
-            aria-label="{cookieText?.preferencesTitle || "Preferenze cookie"}"
+            aria-label={cookieText?.preferencesTitle || "Preferenze cookie"}
           >
             <div className="mx-auto flex max-w-6xl flex-col gap-4 md:flex-row md:items-center md:justify-between">
               <div className="max-w-2xl">
@@ -234,7 +234,7 @@ function SiteLayout() {
                 id="cookie-preferences-title"
                 className="mb-3 text-xl font-semibold text-gray-900"
               >
-                Preferenze cookie
+                {cookieText?.preferencesTitle || "Preferenze cookie"}
               </h2>
 
               <p className="mb-5 text-sm leading-relaxed text-gray-600">
