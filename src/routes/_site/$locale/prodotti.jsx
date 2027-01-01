@@ -4,10 +4,10 @@ import { supabase } from "@/lib/supabase";
 import { useCart } from "@/components/cart/CartContext";
 import { AVAILABILITY } from "@/lib/productMeta";
 import { Image } from "@/components/ui/image";
-import { localizePath, getAlternateLinks } from "@/lib/i18n/siteTranslations";
+import { localizePath, getAlternateLinks, getLocalizedSeo } from "@/lib/i18n/siteTranslations";
 import { localizeProductName, localizeProductUnit, localizeAvailability, formatLocalizedPrice } from "@/lib/i18n/productTranslations";
 
-export const Route = createFileRoute("/_site/$locale/prodotti")({ head: () => ({ meta: [{ title: "ALLEVANDO Smart Breeding™ | " + "Catalogue" }, { name: "description", content: "Explore NFC Smart Cards and breeding kits for ornithological breeders." }], links: getAlternateLinks("/prodotti") }), component: LocalizedProductsPage });
+export const Route = createFileRoute("/_site/$locale/prodotti")({ head: ({ params }) => { const [title, description] = getLocalizedSeo(params.locale, "products"); return { meta: [{ title }, { name: "description", content: description }], links: getAlternateLinks("/prodotti") }; }, component: LocalizedProductsPage });
 
 const COPY = {
  en: { eyebrow:"Catalogue", title:"Smart breeding cards.", intro:"NFC technology meets the breeder's experience. Choose the format that best suits your aviary.", available:"Our formats", detail:"Details", add:"Add to selection", added:"Added — view request", loading:"Loading products…", error:"The catalogue could not be loaded. Please try again later.", empty:"No products are currently available.", image:"Image coming soon", select:"Select a format and add it to your request." },
