@@ -4,15 +4,6 @@ import FAQ from "@/lib/i18n/faqTranslations";
 import { localizePath, getAlternateLinks } from "@/lib/i18n/siteTranslations";
 
 export const Route=createFileRoute("/_site/$locale/faq")({head:()=>({meta:[{title:"ALLEVANDO Smart Breeding™ | FAQ"},{name:"description",content:"Answers about NFC Smart Cards, kits, the management system, orders, payments and shipping."}],links:getAlternateLinks("/faq")}),component:LocalizedFaqPage});
-const IMAGES=[
- "https://media.base44.com/images/public/6afbe902735418e3d0251319/a0a92aab2_generated_image.png",
- "https://media.base44.com/images/public/6afbe902735418e3d0251319/7a7497797_generated_image.png",
- "https://media.base44.com/images/public/6afbe902735418e3d0251319/7a7497797_generated_image.png",
- "https://media.base44.com/images/public/6afbe902735418e3d0251319/7a7497797_generated_image.png",
- "https://media.base44.com/images/public/6afbe902735418e3d0251319/a0a92aab2_generated_image.png",
- "https://media.base44.com/images/public/6afbe902735418e3d0251319/4b8de3e3a_generated_image.png",
- "https://media.base44.com/images/public/6afbe902735418e3d0251319/a8629f467_generated_image.png",
-];
 function LocalizedFaqPage(){
  const {locale}=useParams({from:"/_site/$locale/faq"});const data=FAQ[locale]||FAQ.en;
  const items=data.items.map(([title,body,caption])=>({title,body,caption}));
