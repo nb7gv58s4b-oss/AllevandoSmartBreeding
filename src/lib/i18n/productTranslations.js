@@ -30,3 +30,13 @@ export function formatLocalizedPrice(price,locale){
  if(typeof price!=="number"||price<=0)return ({en:"Price on request",es:"Precio bajo petición",fr:"Prix sur demande",de:"Preis auf Anfrage",pt:"Preço sob consulta"}[locale]||"Prezzo su richiesta");
  return new Intl.NumberFormat(LOCALE_TAGS[locale]||"it-IT",{style:"currency",currency:"EUR",minimumFractionDigits:2}).format(price);
 }
+
+export function localizeAvailability(status,locale){
+ const labels={
+  in_preparazione:{en:"Available on request",es:"Disponible bajo pedido",fr:"Disponible sur demande",de:"Auf Anfrage erhältlich",pt:"Disponível mediante pedido"},
+  disponibile:{en:"Available",es:"Disponible",fr:"Disponible",de:"Verfügbar",pt:"Disponível"},
+  su_ordine:{en:"Made to order",es:"Por encargo",fr:"Sur commande",de:"Auf Bestellung",pt:"Por encomenda"},
+  esaurito:{en:"Out of stock",es:"Agotado",fr:"Épuisé",de:"Ausverkauft",pt:"Esgotado"},
+ };
+ return labels[status]?.[locale] || labels.in_preparazione[locale] || "Available on request";
+}
