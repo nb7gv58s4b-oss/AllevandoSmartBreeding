@@ -1,3 +1,4 @@
+import { getAlternateLinks } from "@/lib/i18n/siteTranslations";
 
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -8,6 +9,7 @@ import { supabase } from "@/lib/supabase";
 
 export const Route = createFileRoute("/_site/carrello")({
   head: () => ({
+    links: getAlternateLinks("/carrello"),
     meta: [
       { title: "Richiesta ordine | ALLEVANDO Smart Breeding™" },
       {
