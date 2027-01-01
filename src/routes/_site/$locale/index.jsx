@@ -1,4 +1,5 @@
-import { createFileRoute, Link, useParams } from "@tanstack/react-router";
+import { createFileRoute, useParams } from "@tanstack/react-router";
+import { localizePath } from "@/lib/i18n/siteTranslations";
 import { getSiteMessages } from "@/lib/i18n/siteTranslations";
 
 export const Route = createFileRoute("/_site/$locale/")({
@@ -71,7 +72,7 @@ export function LocalizedHomePage() {
             <h1 className="font-heading text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">{c.title}</h1>
             <p className="mt-7 max-w-xl text-base leading-8 text-ivory/75">{c.intro}</p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <Link to="/prodotti" params={{}} className="rounded-full bg-ivory px-6 py-3 text-xs font-semibold uppercase tracking-wider text-deep">{c.primary}</Link>
+              <a href={localizePath("/prodotti", locale)} className="rounded-full bg-ivory px-6 py-3 text-xs font-semibold uppercase tracking-wider text-deep">{c.primary}</a>
               <a href={`/${locale}/come-funziona`} className="rounded-full border border-ivory/40 px-6 py-3 text-xs font-semibold uppercase tracking-wider text-ivory">{c.secondary}</a>
             </div>
           </div>
@@ -91,9 +92,8 @@ export function LocalizedHomePage() {
           {c.steps.map((step, index) => <div key={step} className="rounded-xl border border-deep/10 bg-white p-6"><span className="font-heading text-3xl text-terracotta">0{index + 1}</span><p className="mt-5 text-sm font-medium leading-6 text-deep">{step}</p></div>)}
         </div>
       </section>
-      <section className="bg-ivory py-16"><div className="wrap flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center"><div><h2 className="font-heading text-3xl text-deep">{c.dedicated}</h2><p className="mt-2 text-sm text-deep/60">{t.ornithology}</p></div><Link to="/prodotti" className="rounded-full bg-forest px-6 py-3 text-xs font-semibold uppercase tracking-wider text-ivory">{c.primary}</Link></div></section>
+      <section className="bg-ivory py-16"><div className="wrap flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center"><div><h2 className="font-heading text-3xl text-deep">{c.dedicated}</h2><p className="mt-2 text-sm text-deep/60">{t.ornithology}</p></div><a href={localizePath("/prodotti", locale)} className="rounded-full bg-forest px-6 py-3 text-xs font-semibold uppercase tracking-wider text-ivory">{c.primary}</a></div></section>
     </div>
   );
 }
 
-function LocalizedHomePage() { return <LocalizedHomePage />; }
