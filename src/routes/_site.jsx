@@ -7,7 +7,8 @@ import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
 import LocaleSiteHeader from "@/components/site/LocaleSiteHeader";
 import LocaleSiteFooter from "@/components/site/LocaleSiteFooter";
-import { getLocaleFromPath } from "@/lib/i18n/siteTranslations";
+import { getLocaleFromPath, localizePath } from "@/lib/i18n/siteTranslations";
+import { COOKIE_TEXT } from "@/lib/i18n/cookieMessages";
 import promoImage from "@/assets/products/promo-allevando-2027.png";
 
 const staticContent = {};
@@ -29,7 +30,9 @@ function readConsent() {
 
 function SiteLayout() {
   const location = useLocation();
-  const isLocalized = getLocaleFromPath(location.pathname) !== "it";
+  const locale = getLocaleFromPath(location.pathname);
+  const isLocalized = locale !== "it";
+  const cookieText = COOKIE_TEXT[locale] || null;
   const [showPromo, setShowPromo] = useState(false);
   const [consent, setConsent] = useState(readConsent);
   const [showPreferences, setShowPreferences] = useState(false);
@@ -174,25 +177,21 @@ function SiteLayout() {
           <div
             className="fixed inset-x-0 bottom-0 z-[10000] border-t border-gray-200 bg-white p-5 shadow-2xl sm:p-6"
             role="dialog"
-            aria-label="Preferenze cookie"
+            aria-label="{cookieText?.preferencesTitle || "Preferenze cookie"}"
           >
             <div className="mx-auto flex max-w-6xl flex-col gap-4 md:flex-row md:items-center md:justify-between">
               <div className="max-w-2xl">
                 <h2 className="mb-2 text-lg font-semibold text-gray-900">
-                  La tua privacy è importante
+                  {cookieText?.bannerTitle || "La tua privacy è importante"}
                 </h2>
                 <p className="text-sm leading-relaxed text-gray-600">
-                  Utilizziamo cookie tecnici necessari al funzionamento del
-                  sito. Con il tuo consenso possiamo utilizzare anche Google
-                  Analytics per raccogliere statistiche sull'utilizzo del sito
-                  e migliorare il servizio. Puoi accettare, rifiutare o
-                  personalizzare le tue preferenze.
+                  {cookieText?.bannerBody || "Utilizziamo cookie tecnici necessari al funzionamento del sito. Con il tuo consenso possiamo utilizzare anche Google Analytics per raccogliere statistiche sull'utilizzo del sito e migliorare il servizio. Puoi accettare, rifiutare o personalizzare le tue preferenze."}
                 </p>
                 <a
-                  href="/privacy"
+                  href={localizePath("/privacy", locale)}
                   className="mt-2 inline-block text-sm text-[#0d3d2d] underline"
                 >
-                  Informativa sulla privacy
+                  {cookieText?.privacy || "Informativa sulla privacy"}
                 </a>
               </div>
 
@@ -202,21 +201,21 @@ function SiteLayout() {
                   onClick={() => saveConsent(false)}
                   className="rounded-lg border border-gray-300 px-4 py-3 text-sm font-medium text-gray-700 hover:bg-gray-50"
                 >
-                  Rifiuta tutti
+                  {cookieText?.reject || "Rifiuta tutti"}
                 </button>
                 <button
                   type="button"
                   onClick={openPreferences}
                   className="rounded-lg border border-gray-300 px-4 py-3 text-sm font-medium text-gray-700 hover:bg-gray-50"
                 >
-                  Personalizza
+                  {cookieText?.customize || "Personalizza"}
                 </button>
                 <button
                   type="button"
                   onClick={() => saveConsent(true)}
                   className="rounded-lg bg-[#0d3d2d] px-4 py-3 text-sm font-semibold text-white hover:bg-[#15543e]"
                 >
-                  Accetta tutti
+                  {cookieText?.accept || "Accetta tutti"}
                 </button>
               </div>
             </div>
@@ -239,31 +238,30 @@ function SiteLayout() {
               </h2>
 
               <p className="mb-5 text-sm leading-relaxed text-gray-600">
-                Puoi scegliere quali categorie di cookie autorizzare.
-                Le preferenze possono essere modificate in qualsiasi momento.
+                {cookieText?.preferencesBody || "Puoi scegliere quali categorie di cookie autorizzare. Le preferenze possono essere modificate in qualsiasi momento."}
               </p>
 
               <div className="mb-4 flex items-center justify-between border-b border-gray-200 pb-4">
                 <div>
                   <p className="font-medium text-gray-900">
-                    Cookie necessari
+                    {cookieText?.necessary || "Cookie necessari"}
                   </p>
                   <p className="text-sm text-gray-500">
-                    Indispensabili per il funzionamento del sito.
+                    {cookieText?.necessaryBody || "Indispensabili per il funzionamento del sito."}
                   </p>
                 </div>
                 <span className="text-sm font-semibold text-green-700">
-                  Sempre attivi
+                  {cookieText?.always || "Sempre attivi"}
                 </span>
               </div>
 
               <div className="mb-6 flex items-center justify-between gap-4">
                 <div>
                   <p className="font-medium text-gray-900">
-                    Cookie statistici
+                    {cookieText?.statistics || "Cookie statistici"}
                   </p>
                   <p className="text-sm text-gray-500">
-                    Google Analytics per le statistiche di navigazione.
+                    {cookieText?.statisticsBody || "Google Analytics per le statistiche di navigazione."}
                   </p>
                 </div>
                 <input
@@ -273,7 +271,7 @@ function SiteLayout() {
                     setAnalyticsChoice(event.target.checked)
                   }
                   className="h-5 w-5 accent-[#0d3d2d]"
-                  aria-label="Consenti cookie statistici"
+                  aria-label={cookieText?.analyticsLabel || "Consenti cookie statistici"}
                 />
               </div>
 
@@ -283,14 +281,14 @@ function SiteLayout() {
                   onClick={() => setShowPreferences(false)}
                   className="rounded-lg border border-gray-300 px-4 py-3 text-sm font-medium text-gray-700"
                 >
-                  Annulla
+                  {cookieText?.cancel || "Annulla"}
                 </button>
                 <button
                   type="button"
                   onClick={() => saveConsent(analyticsChoice)}
                   className="rounded-lg bg-[#0d3d2d] px-4 py-3 text-sm font-semibold text-white"
                 >
-                  Salva preferenze
+                  {cookieText?.save || "Salva preferenze"}
                 </button>
               </div>
             </div>
@@ -303,7 +301,7 @@ function SiteLayout() {
             onClick={openPreferences}
             className="fixed bottom-3 right-3 z-[9998] rounded-full border border-gray-300 bg-white px-4 py-2 text-xs font-medium text-gray-700 shadow-lg hover:bg-gray-50"
           >
-            Impostazioni cookie
+            {cookieText?.settings || "Impostazioni cookie"}
           </button>
         )}
       </CartProvider>
