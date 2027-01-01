@@ -4,9 +4,9 @@ import { supabase } from "@/lib/supabase";
 import { useCart } from "@/components/cart/CartContext";
 import { formatPrice } from "@/lib/productMeta";
 import { Image } from "@/components/ui/image";
-import { localizePath } from "@/lib/i18n/siteTranslations";
+import { localizePath, getAlternateLinks } from "@/lib/i18n/siteTranslations";
 
-export const Route = createFileRoute("/_site/$locale/prodotti/$slug")({ component: LocalizedProductDetail });
+export const Route = createFileRoute("/_site/$locale/prodotti/$slug")({ head: ({ params }) => ({ meta: [{ title: "ALLEVANDO Smart Breeding™ | Product" }, { name: "description", content: "ALLEVANDO Smart Breeding NFC product details for bird breeders." }], links: getAlternateLinks("/prodotti/" + params.slug) }), component: LocalizedProductDetail });
 const COPY={
  en:{back:"Back to kits",loading:"Loading product…",missing:"Product not found or no longer available.",add:"Add to selection",added:"Added to your selection.",features:"Features",description:"Description"},
  es:{back:"Volver a los kits",loading:"Cargando producto…",missing:"Producto no encontrado o ya no disponible.",add:"Añadir a la selección",added:"Añadido a tu selección.",features:"Características",description:"Descripción"},
