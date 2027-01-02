@@ -8,6 +8,14 @@ const NAMES={
  "kit professional 50 schede":{en:"Professional Kit · 50 cards",es:"Kit Professional · 50 tarjetas",fr:"Kit Professional · 50 cartes",de:"Professional-Paket · 50 Karten",pt:"Kit Professional · 50 cartões"},
  "kit professional plus 75 schede":{en:"Professional Plus Kit · 75 cards",es:"Kit Professional Plus · 75 tarjetas",fr:"Kit Professional Plus · 75 cartes",de:"Professional-Plus-Paket · 75 Karten",pt:"Kit Professional Plus · 75 cartões"},
  "kit master 100 schede":{en:"Master Kit · 100 cards",es:"Kit Master · 100 tarjetas",fr:"Kit Master · 100 cartes",de:"Master-Paket · 100 Karten",pt:"Kit Master · 100 cartões"},
+ "espansione +10 — 10 smart card nfc":{en:"Expansion +10 · 10 NFC Smart Cards",es:"Expansión +10 · 10 Smart Cards NFC",fr:"Extension +10 · 10 Smart Cards NFC",de:"Erweiterung +10 · 10 NFC-Smart-Cards",pt:"Expansão +10 · 10 Smart Cards NFC"},
+ "espansione +15 — 15 smart card nfc":{en:"Expansion +15 · 15 NFC Smart Cards",es:"Expansión +15 · 15 Smart Cards NFC",fr:"Extension +15 · 15 Smart Cards NFC",de:"Erweiterung +15 · 15 NFC-Smart-Cards",pt:"Expansão +15 · 15 Smart Cards NFC"},
+ "espansione +5 — 5 smart card nfc":{en:"Expansion +5 · 5 NFC Smart Cards",es:"Expansión +5 · 5 Smart Cards NFC",fr:"Extension +5 · 5 Smart Cards NFC",de:"Erweiterung +5 · 5 NFC-Smart-Cards",pt:"Expansão +5 · 5 Smart Cards NFC"},
+ "kit master — 50 smart card nfc":{en:"Master Kit · 50 NFC Smart Cards",es:"Kit Master · 50 Smart Cards NFC",fr:"Kit Master · 50 Smart Cards NFC",de:"Master-Kit · 50 NFC-Smart-Cards",pt:"Kit Master · 50 Smart Cards NFC"},
+ "kit master plus — 75 smart card nfc":{en:"Master Plus Kit · 75 NFC Smart Cards",es:"Kit Master Plus · 75 Smart Cards NFC",fr:"Kit Master Plus · 75 Smart Cards NFC",de:"Master-Plus-Kit · 75 NFC-Smart-Cards",pt:"Kit Master Plus · 75 Smart Cards NFC"},
+ "kit professional — 100 smart card nfc":{en:"Professional Kit · 100 NFC Smart Cards",es:"Kit Professional · 100 Smart Cards NFC",fr:"Kit Professional · 100 Smart Cards NFC",de:"Professional-Kit · 100 NFC-Smart-Cards",pt:"Kit Professional · 100 Smart Cards NFC"},
+ "mini smart card nfc":{en:"Mini NFC Smart Card",es:"Mini Smart Card NFC",fr:"Mini Smart Card NFC",de:"Mini-NFC-Smart-Card",pt:"Mini Smart Card NFC"},
+ "scheda smart breeding – singola":{en:"Single Smart Breeding Card",es:"Ficha Smart Breeding individual",fr:"Fiche Smart Breeding individuelle",de:"Einzelne Smart-Breeding-Karte",pt:"Ficha Smart Breeding individual"},
 };
 const LOCALE_TAGS={en:"en-GB",es:"es-ES",fr:"fr-FR",de:"de-DE",pt:"pt-PT"};
 export function localizeProductName(name,locale){
