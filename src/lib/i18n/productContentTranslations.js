@@ -138,7 +138,7 @@ export function localizeProductContent(product, locale) {
  if (!product || !locale || locale === "it") return product;
  const key = String(product.name || "").trim();
  const translated = CONTENT[key]?.[locale];
- const features = Array.isArray(product.features) ? product.features.map((feature) => FEATURES[String(feature).replace(/^-\\s*/, "")]?.[locale] || feature) : product.features;
+ const features = Array.isArray(product.features) ? product.features.map((feature) => FEATURES[String(feature).replace(/^-\s*/, "")]?.[locale] || feature) : product.features;
  if (!translated) return { ...product, features };
  return { ...product, short_description: translated[0], description: translated[1], features };
 }
