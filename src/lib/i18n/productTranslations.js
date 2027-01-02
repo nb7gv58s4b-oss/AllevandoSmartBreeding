@@ -16,6 +16,10 @@ const NAMES={
  "kit professional — 100 smart card nfc":{en:"Professional Kit · 100 NFC Smart Cards",es:"Kit Professional · 100 Smart Cards NFC",fr:"Kit Professional · 100 Smart Cards NFC",de:"Professional-Kit · 100 NFC-Smart-Cards",pt:"Kit Professional · 100 Smart Cards NFC"},
  "mini smart card nfc":{en:"Mini NFC Smart Card",es:"Mini Smart Card NFC",fr:"Mini Smart Card NFC",de:"Mini-NFC-Smart-Card",pt:"Mini Smart Card NFC"},
  "scheda smart breeding – singola":{en:"Single Smart Breeding Card",es:"Ficha Smart Breeding individual",fr:"Fiche Smart Breeding individuelle",de:"Einzelne Smart-Breeding-Karte",pt:"Ficha Smart Breeding individual"},
+ "kit breeder — 15 smart card nfc":{en:"Breeder Kit · 15 NFC Smart Cards",es:"Kit Breeder · 15 Smart Cards NFC",fr:"Kit Breeder · 15 Smart Cards NFC",de:"Breeder-Kit · 15 NFC-Smart-Cards",pt:"Kit Breeder · 15 Smart Cards NFC"},
+ "kit expert — 25 smart card nfc":{en:"Expert Kit · 25 NFC Smart Cards",es:"Kit Expert · 25 Smart Cards NFC",fr:"Kit Expert · 25 Smart Cards NFC",de:"Expert-Kit · 25 NFC-Smart-Cards",pt:"Kit Expert · 25 Smart Cards NFC"},
+ "kit plus — 10 smart card nfc":{en:"Plus Kit · 10 NFC Smart Cards",es:"Kit Plus · 10 Smart Cards NFC",fr:"Kit Plus · 10 Smart Cards NFC",de:"Plus-Kit · 10 NFC-Smart-Cards",pt:"Kit Plus · 10 Smart Cards NFC"},
+ "kit starter — 5 smart card nfc":{en:"Starter Kit · 5 NFC Smart Cards",es:"Kit Starter · 5 Smart Cards NFC",fr:"Kit Starter · 5 Smart Cards NFC",de:"Starter-Kit · 5 NFC-Smart-Cards",pt:"Kit Starter · 5 Smart Cards NFC"},
 };
 const LOCALE_TAGS={en:"en-GB",es:"es-ES",fr:"fr-FR",de:"de-DE",pt:"pt-PT"};
 export function localizeProductName(name,locale){
